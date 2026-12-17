@@ -1,0 +1,9 @@
+# Canonical trailing-slash & legacy alias 301 redirects for Cloudflare Pages
+/home/ / 301
+/index.html / 301
+/airports/ /airport/ 301
+/jichang/ /airport/ 301
+/tizi/ /ladder/ 301
+/rank/ /ranking/ 301
+/tutorials/ /guide/ 301
+/tool/ /tools/ 301

@@ -1,0 +1,61 @@
+:root {
+  /* 《科学上网全书》现代精装百科全书色彩系统 */
+  --book-paper: #f5f1e8;          /* 纸张背景 */
+  --book-paper-alt: #ede7da;      /* 次级纸张/边栏底色 */
+  --book-page: #fffcf5;           /* 正文纸白 */
+  --book-cover: #203047;          /* 书籍封面深蓝 */
+  --book-cover-deep: #162233;     /* 封底/书脊深层 */
+  --book-ink: #252522;            /* 墨黑正文 */
+  --book-ink-muted: #57544c;      /* 次级油墨注释 */
+  --book-ink-faint: #787368;      /* 边注/日期 */
+  --book-crimson: #8a3439;        /* 古典深红功能标识 */
+  --book-crimson-soft: #f7ecec;   /* 淡红底衬 */
+  --book-gold: #ad8b52;           /* 香槟金装订细线 */
+  --book-gold-soft: #f8f2e4;      /* 淡金底衬 */
+  --book-rule: #dad2c3;           /* 纸张分隔细线 */
+  --book-rule-strong: #c4b9a5;    /* 加强装订线 */
+
+  /* 兼容别名（供内页局部样式平稳衔接） */
+  --lab-porcelain: var(--book-paper);
+  --lab-porcelain-alt: var(--book-paper-alt);
+  --lab-surface: var(--book-page);
+  --lab-ink-900: var(--book-ink);
+  --lab-ink-800: var(--book-ink);
+  --lab-ink-700: #3a3934;
+  --lab-ink-600: var(--book-ink-muted);
+  --lab-ink-500: var(--book-ink-faint);
+  --lab-ink-400: var(--book-ink-faint);
+  --lab-indigo: var(--book-crimson);
+  --lab-indigo-bright: var(--book-cover);
+  --lab-indigo-soft: var(--book-gold-soft);
+  --lab-indigo-border: var(--book-gold);
+  --lab-titanium-100: var(--book-rule);
+  --lab-titanium-200: var(--book-rule-strong);
+  --lab-amber: var(--book-crimson);
+  --lab-amber-soft: var(--book-gold-soft);
+  --lab-amber-border: var(--book-gold);
+  --lab-emerald: #2a5b45;
+  --lab-emerald-soft: #edf5f0;
+
+  /* 字体 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 尺寸与圆角（克制硬朗的书籍装帧） */
+  --book-max: 1360px;
+  --book-reader-max: 76ch;
+  --header-offset: 72px;
+  --radius-book: 4px;
+  --radius-plate: 6px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  /* 真实纸张投影 */
+  --shadow-page: 0 2px 6px rgba(37, 37, 34, 0.06), 0 12px 28px rgba(32, 48, 71, 0.08);
+  --shadow-cover: 0 8px 24px rgba(22, 34, 51, 0.16), 0 2px 6px rgba(22, 34, 51, 0.08);
+  --shadow-subtle: 0 1px 3px rgba(37, 37, 34, 0.05);
+  --shadow-card: var(--shadow-page);
+}

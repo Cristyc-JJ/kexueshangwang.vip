@@ -1,0 +1,85 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+
+const rankings = [
+  { title: '科学上网综合推荐总览', href: '/airport/', tag: '综合', desc: '12家收录品牌全量核验与唯一主推边缘节点展示' },
+  { title: '2027科学上网推荐', href: '/2027/', tag: '2027', desc: '面向2027年的工具、协议与选购策略' },
+  { title: '2026科学上网回顾', href: '/2026/', tag: '2026', desc: '2026年度技术演进与行业盘点' },
+  { title: '2027机场推荐榜', href: '/airport/2027/', tag: '2027机场', desc: '面向2027年的机场筛选标准与冗余策略' },
+  { title: '2026机场推荐榜', href: '/airport/2026/', tag: '2026机场', desc: '2026年度套餐定价与市场格局汇总' },
+  { title: '梯子推荐榜', href: '/ladder/', tag: '梯子', desc: 'VPN与机场订阅差异及好用梯子选购' },
+  { title: '稳定机场推荐榜', href: '/recommend/stable/', tag: '稳定性', desc: 'IEPL/IPLC专线与晚高峰抗拥堵筛选' },
+  { title: '便宜机场与梯子推荐榜', href: '/recommend/cheap/', tag: '低预算', desc: '¥15月付体验与¥96年付小包盘点' },
+  { title: '性价比机场推荐榜', href: '/recommend/value/', tag: '性价比', desc: '单位GB成本与可用性平衡方案' },
+  { title: '高速机场推荐榜', href: '/recommend/high-speed/', tag: '高带宽', desc: '4K流媒体与大吞吐传输专线筛选' },
+  { title: 'AI机场推荐榜', href: '/recommend/ai/', tag: 'AI解锁', desc: 'ChatGPT / Claude / Gemini 地区与IP要求' },
+  { title: 'IPLC / IEPL 专线机场榜', href: '/recommend/iplc/', tag: '专线', desc: '国际点对点专线架构解析与品牌汇总' },
+  { title: 'Clash 机场推荐榜', href: '/recommend/clash/', tag: 'Clash', desc: 'Mihomo / Clash Verge Rev 通用订阅适配' },
+  { title: '小火箭 (Shadowrocket) 机场榜', href: '/recommend/shadowrocket/', tag: 'iOS', desc: 'iOS 小火箭订阅导入与规则配置指南' },
+];
+---
+
+<SidebarLayout
+  title={`科学上网推荐榜（分类榜单体系索引）｜${SITE.titleSuffix}`}
+  description="科学上网推荐榜体系总索引：按2026/2027年度、稳定性、便宜低门槛、性价比、高速、AI解锁、IPLC专线、Clash与小火箭客户端分类直达。"
+  breadcrumbs={[{ label: '科学上网推荐榜' }]}
+>
+  <div class="ranking-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">分类榜单索引 · 不编造虚假评分</span>
+      <h1>科学上网推荐榜体系</h1>
+      <p>
+        本站拒绝编造毫无依据的“99.8分综合评分”或虚假测速榜。每个专题榜单均拥有独立的搜索意图、选购标准与适用条件，且均将<strong>边缘节点</strong>作为唯一编辑主推优先呈现。
+      </p>
+    </header>
+
+    <div class="rank-index-grid">
+      {rankings.map((r) => (
+        <a href={r.href} class="lab-card rank-index-card">
+          <span class="badge badge-neutral">{r.tag}</span>
+          <h2>{r.title}</h2>
+          <p>{r.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</SidebarLayout>
+
+<style>
+  .ranking-hub {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .rank-index-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .rank-index-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .rank-index-card {
+    color: var(--lab-ink-900);
+  }
+
+  .rank-index-card:hover {
+    border-color: var(--lab-indigo-border);
+  }
+
+  .rank-index-card h2 {
+    font-size: 1.12rem;
+    margin-top: 0.55rem;
+    color: var(--lab-indigo);
+  }
+
+  .rank-index-card p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+</style>

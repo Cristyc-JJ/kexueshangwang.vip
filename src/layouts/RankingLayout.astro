@@ -1,0 +1,306 @@
+---
+import SidebarLayout from './SidebarLayout.astro';
+import BrandLogoBadge from '@/components/BrandLogoBadge.astro';
+import { BRANDS, getBrandBySlug } from '@/data/brands';
+import { SITE } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  badgeText: string;
+  criteria: string[];
+  recommendedSlugs: string[];
+  breadcrumbLabel: string;
+}
+
+const {
+  title,
+  description,
+  h1,
+  badgeText,
+  criteria,
+  recommendedSlugs,
+  breadcrumbLabel,
+} = Astro.props;
+
+const featuredBrand = getBrandBySlug(SITE.primaryBrandSlug)!;
+const listedBrands = BRANDS.filter(
+  (b) => b.slug !== SITE.primaryBrandSlug && recommendedSlugs.includes(b.slug)
+);
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: h1,
+  itemListElement: [featuredBrand, ...listedBrands].map((b, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<SidebarLayout
+  title={`${title}｜${SITE.titleSuffix}`}
+  description={description}
+  breadcrumbs={[{ label: '科学上网推荐榜', href: '/ranking/' }, { label: breadcrumbLabel }]}
+  jsonLd={itemListLd}
+>
+  <div class="monograph-ranking">
+    <header class="book-sheet monograph-head">
+      <span class="book-kicker">{badgeText}</span>
+      <h1>{h1}</h1>
+      <p>{description}</p>
+      <div class="book-plate-box">
+        <strong style="color:var(--book-cover);font-family:var(--font-serif);">本专题收录与筛选标准：</strong>
+        <ul style="margin:0.45rem 0 0;padding-left:1.25rem;">
+          {criteria.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <!-- 边缘节点专属推荐专刊跨页 -->
+    <section class="edgenode-spread" aria-label="重点机场推荐专刊">
+      <div class="edgenode-left-plate">
+        <span class="badge badge-amber">重点机场推荐 · 第1展示位</span>
+        <div class="edgenode-id">
+          <BrandLogoBadge name={featuredBrand.name} monogram={featuredBrand.monogram} accentColor={featuredBrand.accentColor} logoUrl={featuredBrand.logoUrl} size="lg" />
+          <div>
+            <h2>{featuredBrand.name}</h2>
+            <p class="edgenode-line">{featuredBrand.lineType}</p>
+          </div>
+        </div>
+        <p class="edgenode-summary">{featuredBrand.summary}</p>
+        <p class="edgenode-limit"><strong>使用限制提示：</strong>{featuredBrand.limitations[0]}</p>
+      </div>
+      <div class="edgenode-right-data">
+        <h3>核心套餐与核验资料</h3>
+        <ul>
+          <li><span>体验月付</span><strong>¥15/月 · 50GB</strong></li>
+          <li><span>极界标准</span><strong>¥22/月 · 120GB</strong></li>
+          <li><span>年付小包</span><strong>¥98–108/年 · 45GB/月</strong></li>
+          <li><span>不限时包</span><strong>¥100/100GB · 永久</strong></li>
+        </ul>
+        <div class="edgenode-btns">
+          <a href={`/brands/${featuredBrand.slug}/`} class="btn btn-porcelain">阅读完整档案</a>
+          <a href={featuredBrand.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-crimson">官方注册入口 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专题正文 -->
+    <article class="book-sheet prose" style="max-width:100%;">
+      <slot />
+    </article>
+
+    <!-- 专刊式细线目录（非12个圆角大卡片） -->
+    <section class="book-sheet" aria-label="本专题收录品牌目录">
+      <div class="catalog-head">
+        <h2>本专题收录品牌参考目录（非第二主推）</h2>
+        <span>数据核验日期：{SITE.verifiedDate}</span>
+      </div>
+      <div class="catalog-entries">
+        {listedBrands.map((brand) => {
+          const samplePlan = brand.plans[0];
+          return (
+            <div class="catalog-row">
+              <div class="catalog-brand-col">
+                <BrandLogoBadge name={brand.name} monogram={brand.monogram} accentColor={brand.accentColor} logoUrl={brand.logoUrl} size="sm" />
+                <div>
+                  <h3><a href={`/brands/${brand.slug}/`}>{brand.name}</a></h3>
+                  <span class="catalog-line-tag">{brand.lineType}</span>
+                </div>
+              </div>
+              <div class="catalog-info-col">
+                <p class="catalog-desc">{brand.summary}</p>
+                {samplePlan && (
+                  <p class="catalog-plan-meta">
+                    参考套餐：{samplePlan.name}（{samplePlan.priceNote} · {samplePlan.trafficNote}）· 来源：{brand.dataSources[0]}
+                  </p>
+                )}
+              </div>
+              <div class="catalog-action-col">
+                <a href={`/brands/${brand.slug}/`} class="btn btn-porcelain">品牌档案</a>
+                <a href={brand.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amber">官网入口 ↗</a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</SidebarLayout>
+
+<style>
+  .monograph-ranking {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .monograph-head {
+    border-top: 3px solid var(--book-cover);
+  }
+
+  /* 边缘节点专刊 */
+  .edgenode-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--book-cover);
+    color: #f5f1e8;
+    border: 2px solid var(--book-gold);
+    border-radius: var(--radius-book);
+    overflow: hidden;
+  }
+
+  @media (min-width: 860px) {
+    .edgenode-spread {
+      grid-template-columns: 1.2fr 0.9fr;
+    }
+  }
+
+  .edgenode-left-plate {
+    padding: 1.65rem;
+  }
+
+  .edgenode-id {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-block: 0.85rem;
+  }
+
+  .edgenode-id h2 {
+    color: #fffcf5;
+    margin: 0 0 0.2rem;
+  }
+
+  .edgenode-line {
+    margin: 0;
+    color: #e4cf9c;
+    font-size: 0.88rem;
+  }
+
+  .edgenode-summary,
+  .edgenode-limit {
+    color: #e8e2d5;
+    font-size: 0.92rem;
+  }
+
+  .edgenode-right-data {
+    background-color: var(--book-cover-deep);
+    padding: 1.65rem;
+    border-top: 1px solid rgba(173, 139, 82, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 860px) {
+    .edgenode-right-data {
+      border-top: none;
+      border-left: 1px solid rgba(173, 139, 82, 0.35);
+    }
+  }
+
+  .edgenode-right-data h3 {
+    color: #e4cf9c;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .edgenode-right-data ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.15rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .edgenode-right-data li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .edgenode-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* 细线目录列表 */
+  .catalog-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--book-cover);
+  }
+
+  .catalog-head h2 {
+    margin: 0;
+  }
+
+  .catalog-head span {
+    font-size: 0.82rem;
+    color: var(--book-ink-faint);
+  }
+
+  .catalog-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  @media (min-width: 860px) {
+    .catalog-row {
+      grid-template-columns: 200px minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  .catalog-row:last-child {
+    border-bottom: none;
+  }
+
+  .catalog-brand-col {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .catalog-brand-col h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .catalog-line-tag {
+    font-size: 0.78rem;
+    color: var(--book-ink-muted);
+  }
+
+  .catalog-desc {
+    margin: 0 0 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .catalog-plan-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--book-ink-faint);
+  }
+
+  .catalog-action-col {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

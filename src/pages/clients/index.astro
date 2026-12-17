@@ -1,0 +1,105 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`全平台客户端大全（Windows/macOS/iOS/Android）｜${SITE.titleSuffix}`}
+  description="科学上网全平台客户端使用指南：覆盖Windows Clash Verge Rev与v2rayN、macOS、iOS Shadowrocket小火箭与Android开源客户端官方来源辨识与配置要点。"
+  breadcrumbs={[{ label: '客户端大全' }]}
+>
+  <div class="clients-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">全平台客户端指南 · /clients/</span>
+      <h1>科学上网全平台客户端大全</h1>
+      <p>
+        请务必仅从 GitHub 官方开源仓库或正规海外区 App Store 获取客户端，切勿在搜索引擎下载所谓“中文破解版”或“自带免费节点版”。部分机场仅支持自研官方端，下单前请核对品牌档案中的客户端支持说明。
+      </p>
+    </header>
+
+    <section id="desktop" class="lab-card prose" style="max-width:100%;">
+      <h2>桌面端客户端（Windows 与 macOS）</h2>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr><th>系统</th><th>推荐客户端</th><th>底层内核</th><th>核心特点</th><th>官方获取渠道</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows</td>
+              <td><strong>Clash Verge Rev</strong></td>
+              <td>Mihomo</td>
+              <td>界面现代、支持 TUN 服务模式、规则分流完善</td>
+              <td>GitHub Releases 官方仓库</td>
+            </tr>
+            <tr>
+              <td>Windows</td>
+              <td><strong>v2rayN</strong></td>
+              <td>Xray / Sing-box / Mihomo</td>
+              <td>多内核切换、适合单节点精细调试</td>
+              <td>GitHub Releases 官方仓库</td>
+            </tr>
+            <tr>
+              <td>macOS</td>
+              <td><strong>Clash Verge Rev</strong></td>
+              <td>Mihomo</td>
+              <td>原生支持 Apple Silicon (M系列) 与 Intel</td>
+              <td>GitHub Releases 官方仓库</td>
+            </tr>
+            <tr>
+              <td>macOS</td>
+              <td><strong>Stash / Surge</strong></td>
+              <td>自研</td>
+              <td>商业付费精品客户端，iCloud 配置同步佳</td>
+              <td>官方商店 / 官网正版授权</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mobile" class="lab-card prose" style="max-width:100%;">
+      <h2>移动端客户端（iOS 与 Android）</h2>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr><th>系统</th><th>推荐客户端</th><th>核心特点</th><th>注意事项</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>iOS / iPadOS</td>
+              <td><strong>Shadowrocket（小火箭）</strong></td>
+              <td>协议最全、稳定省电、支持规则与按需连接</td>
+              <td>需使用非中国大陆区 Apple ID 购买正版，警惕国区仿冒软件</td>
+            </tr>
+            <tr>
+              <td>iOS / iPadOS</td>
+              <td><strong>Sing-box (SFI)</strong></td>
+              <td>免费开源、支持全栈现代协议</td>
+              <td>需机场提供 Sing-box 格式订阅或本地转换</td>
+            </tr>
+            <tr>
+              <td>Android</td>
+              <td><strong>FlClash / Clash Meta for Android</strong></td>
+              <td>直接导入通用 Clash 订阅，支持分应用代理</td>
+              <td>仅从 GitHub Releases 下载 APK</td>
+            </tr>
+            <tr>
+              <td>Android</td>
+              <td><strong>v2rayNG / NekoBox</strong></td>
+              <td>轻量稳定、兼容性广</td>
+              <td>注意核对安装包签名与版本号</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</SidebarLayout>
+
+<style>
+  .clients-hub {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

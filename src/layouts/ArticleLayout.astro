@@ -1,0 +1,289 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '@/data/site';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  publishedAt: string;
+  updatedAt: string;
+  author?: string;
+  reviewer?: string;
+  headings?: Heading[];
+  relatedLinks?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  category,
+  publishedAt,
+  updatedAt,
+  author = '科学上网编委会',
+  reviewer = '网络工程与合规审校组',
+  headings = [],
+  relatedLinks = [],
+} = Astro.props;
+
+const allArticles = (await getCollection('articles')).sort(
+  (a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99)
+);
+const currentIdx = allArticles.findIndex((a) => a.data.title === title);
+const prevArticle = currentIdx > 0 ? allArticles[currentIdx - 1] : null;
+const nextArticle = currentIdx >= 0 && currentIdx < allArticles.length - 1 ? allArticles[currentIdx + 1] : null;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.domain },
+  inLanguage: 'zh-CN',
+};
+---
+
+<BaseLayout title={`${title}｜${SITE.titleSuffix}`} description={description} ogType="article" jsonLd={articleLd}>
+  <div class="container reader-shell">
+    <!-- 左侧：知识目录 -->
+    <div class="reader-left-col">
+      <Sidebar />
+    </div>
+
+    <!-- 中央：纸张正文阅读区 -->
+    <div class="reader-center-col">
+      <Breadcrumbs items={[{ label: '深度文章', href: '/articles/' }, { label: title }]} />
+
+      <nav class="reader-top-nav" aria-label="文章章节切换">
+        <a href="/articles/" class="reader-nav-link">← 返回文章目录</a>
+        <div class="reader-prev-next">
+          {prevArticle && <a href={`/articles/${prevArticle.id}/`}>上一篇</a>}
+          {nextArticle && <a href={`/articles/${nextArticle.id}/`}>下一篇 →</a>}
+        </div>
+      </nav>
+
+      <article class="book-sheet reader-paper">
+        <header class="reader-header">
+          <div class="reader-meta">
+            <span class="badge badge-amber">{category}</span>
+            <span>初版：{publishedAt} · 修订核验：{updatedAt}</span>
+          </div>
+          <h1>{title}</h1>
+          <p class="reader-abstract">{description}</p>
+          <div class="reader-byline">
+            <span>编撰：{author}</span>
+            <span>审校：{reviewer}</span>
+          </div>
+        </header>
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        <section class="book-definition-box" aria-label="本章知识总结与参考">
+          <span class="book-definition-label">本章知识总结与编辑声明</span>
+          <p style="margin-bottom:0.5rem;">
+            本文为科学上网深度专栏正文，保留真实 HTML 结构以支持全设备正常滚动阅读。
+          </p>
+          <p class="book-margin-note" style="margin-bottom:0;">
+            {SITE.editorialPolicy}（最后更新时间：{updatedAt}）
+          </p>
+        </section>
+
+        {relatedLinks.length > 0 && (
+          <section class="reader-related">
+            <h2>相关章节与参考资料</h2>
+            <div class="reader-related-list">
+              {relatedLinks.map((link) => (
+                <a href={link.href} class="btn btn-porcelain">{link.label} →</a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(prevArticle || nextArticle) && (
+          <nav class="reader-bottom-nav" aria-label="上下章阅读">
+            <div>
+              {prevArticle && (
+                <a href={`/articles/${prevArticle.id}/`} class="btn btn-porcelain">
+                  ← 上一章：{prevArticle.data.title}
+                </a>
+              )}
+            </div>
+            <div>
+              {nextArticle && (
+                <a href={`/articles/${nextArticle.id}/`} class="btn btn-primary">
+                  下一章阅读：{nextArticle.data.title} →
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+      </article>
+    </div>
+
+    <!-- 右侧：当前文章章节索引与阅读辅助 -->
+    <aside class="reader-right-col" aria-label="本文章节索引">
+      <div class="book-sheet-inset reader-toc-aside">
+        <div class="aside-toc-title">本文章节索引</div>
+        {tocHeadings.length > 0 ? (
+          <ul class="aside-toc-list">
+            {tocHeadings.map((h) => (
+              <li class:list={[`toc-lvl-${h.depth}`]}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style="font-size:0.84rem;color:var(--book-ink-faint);margin:0;">全文单章结构</p>
+        )}
+        <div class="book-margin-note">
+          提示：点击左侧“夹入书签”可将本章保存至浏览器本地书签。
+        </div>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .reader-top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+  }
+
+  .reader-nav-link {
+    font-weight: 600;
+    color: var(--book-cover);
+  }
+
+  .reader-prev-next {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .reader-paper {
+    border-top: 3px solid var(--book-cover);
+  }
+
+  .reader-header {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--book-gold);
+  }
+
+  .reader-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: var(--book-ink-faint);
+    margin-bottom: 0.75rem;
+  }
+
+  .reader-abstract {
+    font-family: var(--font-serif);
+    font-size: 1.04rem;
+    color: var(--book-ink-muted);
+    line-height: 1.75;
+    margin-bottom: 0.75rem;
+  }
+
+  .reader-byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.84rem;
+    color: var(--book-ink-faint);
+  }
+
+  .reader-related {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--book-rule);
+  }
+
+  .reader-related h2 {
+    font-size: 1.12rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .reader-related-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .reader-bottom-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    padding-top: 1.35rem;
+    border-top: 2px solid var(--book-rule);
+  }
+
+  .reader-toc-aside {
+    border-top: 2px solid var(--book-gold);
+  }
+
+  @media (min-width: 1280px) {
+    .reader-toc-aside {
+      position: sticky;
+      top: calc(var(--header-offset) + 14px);
+    }
+  }
+
+  .aside-toc-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--book-cover);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  .aside-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .aside-toc-list a {
+    font-size: 0.85rem;
+    color: var(--book-ink-muted);
+    line-height: 1.45;
+  }
+
+  .aside-toc-list a:hover {
+    color: var(--book-crimson);
+  }
+
+  .toc-lvl-3 {
+    padding-left: 0.85rem;
+    font-size: 0.82rem;
+  }
+</style>

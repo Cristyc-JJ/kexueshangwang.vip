@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { WIKI_ENTRIES } from '@/data/wiki';
+import { KEYWORD_URL_MAP, SITE } from '@/data/site';
+
+const articles = await getCollection('articles');
+---
+
+<SidebarLayout
+  title={`网站地图与关键词归属表｜${SITE.titleSuffix}`}
+  description="科学上网（kexueshangwang.vip）HTML网站地图：汇总全部正式可索引栏目、12家品牌档案、80个百科词条、深度文章与核心关键词URL归属。"
+  breadcrumbs={[{ label: '网站地图' }]}
+>
+  <div style="display:grid;gap:1.5rem;">
+    <header class="lab-card-elevated">
+      <h1>HTML 网站地图与关键词 URL 归属表</h1>
+      <p>XML Sitemap 地址：<a href="/sitemap-index.xml">/sitemap-index.xml</a> · RSS 地址：<a href="/rss.xml">/rss.xml</a></p>
+    </header>
+
+    <section class="lab-card">
+      <h2>核心搜索关键词与唯一 URL 归属</h2>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <thead><tr><th>核心关键词</th><th>唯一承接 URL</th><th>搜索意图定位</th></tr></thead>
+          <tbody>
+            {KEYWORD_URL_MAP.map((row) => (
+              <tr>
+                <td><strong>{row.keyword}</strong></td>
+                <td><a href={row.url}>{row.url}</a></td>
+                <td>{row.intent}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <h2>12家品牌档案（{BRANDS.length}）</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+        {BRANDS.map((b) => <a href={`/brands/${b.slug}/`} class="badge badge-indigo">{b.name}</a>)}
+      </div>
+    </section>
+
+    <section class="lab-card">
+      <h2>深度原创文章（{articles.length}）</h2>
+      <ul>
+        {articles.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="lab-card">
+      <h2>网络科学百科词条（{WIKI_ENTRIES.length}）</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        {WIKI_ENTRIES.map((w) => <a href={`/wiki/${w.slug}/`} class="badge badge-neutral">{w.title}</a>)}
+      </div>
+    </section>
+  </div>
+</SidebarLayout>

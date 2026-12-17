@@ -1,0 +1,31 @@
+/* 移动端单页阅读适配与防溢出规则（覆盖 320px - 1920px） */
+@media (max-width: 639px) {
+  .book-sheet,
+  .lab-card,
+  .lab-card-elevated {
+    padding: 1.1rem 1rem;
+  }
+
+  .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  table.lab-table th,
+  table.lab-table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* 阅读进度条 */
+.book-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--book-crimson), var(--book-gold));
+  z-index: 250;
+  transition: width 0.1s linear;
+}

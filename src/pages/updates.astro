@@ -1,0 +1,29 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { UPDATE_LOGS } from '@/data/updates';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`更新记录与核验日志｜${SITE.titleSuffix}`}
+  description="科学上网（kexueshangwang.vip）真实工程更新记录、12家品牌数据核验日期与内容修订日志。"
+  breadcrumbs={[{ label: '更新记录' }]}
+>
+  <div class="lab-card-elevated">
+    <span class="badge badge-emerald">真实变更日志</span>
+    <h1>全站更新记录与核验日志</h1>
+    <p>记录每次品牌资料核验、新页面上线与技术内容修订，确保信息时效性可追溯。</p>
+    <div style="display:grid;gap:1rem;margin-top:1.5rem;">
+      {UPDATE_LOGS.map((log) => (
+        <article class="lab-card">
+          <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:0.4rem;">
+            <span class="badge badge-indigo">{log.type}</span>
+            <span style="font-family:var(--font-mono);font-size:0.84rem;color:var(--lab-ink-500);">{log.date}</span>
+          </div>
+          <h2><a href={log.relatedUrl}>{log.title}</a></h2>
+          <p style="margin:0;">{log.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</SidebarLayout>

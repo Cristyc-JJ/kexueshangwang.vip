@@ -1,0 +1,40 @@
+---
+import { SITE } from '@/data/site';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    ...items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: item.label,
+      ...(item.href ? { item: new URL(item.href, SITE.domain).toString() } : {}),
+    })),
+  ],
+};
+---
+
+<nav class="breadcrumbs" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  {items.map((item) => (
+    <>
+      <span aria-hidden="true">/</span>
+      {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+    </>
+  ))}
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />

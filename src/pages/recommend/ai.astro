@@ -1,0 +1,58 @@
+---
+import RankingLayout from '@/layouts/RankingLayout.astro';
+---
+<RankingLayout
+  title="AI机场选购｜ChatGPT、Claude、Gemini与Cursor节点指南"
+  description="AI机场推荐与选购指南：解决香港节点无法访问ChatGPT/Claude/Gemini的问题，提供固定地区分流与降低IP风控的配置规范。"
+  h1="AI机场选购：ChatGPT / Claude / Gemini 适配指南"
+  badgeText="AI 场景专题 · /recommend/ai/"
+  criteria={[
+    '必须提供稳定的美国、日本、新加坡或台湾等非香港地区节点',
+    '在客户端中为 AI 域名绑定固定单一地区节点，避免自动测速频繁跨国跳变',
+    '支持 TUN 模式以便接管 Cursor / Copilot 等桌面 IDE 与命令行',
+  ]}
+  recommendedSlugs={['jilianyun', 'guangnianti', 'kexinyun', 'dalaoyun', 'yunjiexian', 'shandianshu']}
+  breadcrumbLabel="AI机场选购"
+>
+  <h2>使用 AI 工具必须避开的常见配置错误</h2>
+  <p>
+    OpenAI（ChatGPT）、Anthropic（Claude）以及 Google Gemini 均对香港地区 IP 实施严格的访问限制。许多用户购买机场后发现页面提示“Unable to load site”或“Service unavailable in your region”，便误以为机场质量不行，实际上绝大多数情况是客户端默认开启了“自动选择（url-test）”，导致代理出口在延迟最低的香港节点与新加坡、美国节点之间频繁跳变。
+  </p>
+
+  <h3>一、AI 机场选型的四项核心指标</h3>
+  <ul>
+    <li><strong>非香港地区节点丰富且稳定</strong>：香港节点物理延迟虽低，但无法用于主流大模型服务。优质 AI 机场必须配备充足且晚高峰可用的<strong>美国、日本、新加坡或台湾</strong>节点，并针对 ChatGPT / Claude / Gemini 做好常规解锁验证。</li>
+    <li><strong>低风控 IP 声誉（ASN 洁净度）</strong>：Anthropic（Claude）与 OpenAI 对数据中心滥用 IP 极度敏感。若落地机 IP 被大量自动化脚本共用，极易触发 Cloudflare 无限人机验证、降智甚至账号封禁。</li>
+    <li><strong>长连接稳定性（流式输出与 WebSocket）</strong>：AI 对话与代码补全依赖稳定的长连接，晚高峰丢包会导致回答输出到一半突然中断（Network Error），因此 IEPL/IPLC 专线在 AI 场景下的体验远胜普通公网节点。</li>
+    <li><strong>合理流量配额即可，重在低延迟</strong>：纯文字 AI 对话与 IDE 代码补全每月流量消耗通常不超过 15GB–30GB，因此不必盲目追求 1TB 大流量包，将预算倾斜到专线质量与节点地区选择更为划算。</li>
+  </ul>
+
+  <h3>二、Clash Verge Rev 与小火箭的 AI 固定分流规范</h3>
+  <p>
+    为了彻底杜绝跨国跳变引发的账号风控，请务必在客户端中建立独立的 <code>AI</code> 策略组，而不是让 AI 域名走自动测速：
+  </p>
+  <ul>
+    <li><strong>步骤 1：隔离 AI 域名规则</strong>——将 <code>openai.com</code>、<code>chatgpt.com</code>、<code>claude.ai</code>、<code>anthropic.com</code>、<code>gemini.google.com</code> 及 <code>cursor.sh</code> 等域名统一指向名为 <code>AI</code> 或 <code>OpenAI</code> 的策略组。</li>
+    <li><strong>步骤 2：手动锁定单一地区节点</strong>——在该策略组中，手动选中一个延迟平稳的<strong>美国或日本或新加坡节点</strong>，切勿选择 <code>自动选择 / 故障转移</code>，确保同一账号会话期间出口 IP 与国家归属保持一致。</li>
+    <li><strong>步骤 3：桌面端开启 TUN 模式</strong>——Cursor、Windsurf、GitHub Copilot 及各类 CLI 命令行工具默认可能不遵循系统的 HTTP 代理设置。在 Clash Verge Rev 中开启 <strong>TUN（虚拟网卡）模式</strong>，才能确保所有 IDE 插件与终端请求均准确命中上述 AI 分流规则。</li>
+  </ul>
+  <p>
+    若您在配置过程中遇到 Claude 频繁验证或 Cursor 连接超时，可结合 <a href="/guide/">五阶段新手入门指南</a> 中的分流排查步骤逐一核对规则优先级。
+  </p>
+
+  <h3>三、不同 AI 工作流对节点地区的差异化要求</h3>
+  <p>
+    并非所有 AI 平台都适用同一地区节点，根据实际调用场景微调地区分布能显著降低报错概率：
+  </p>
+  <ul>
+    <li><strong>ChatGPT（网页端与 API）</strong>：美国西海岸、日本东京与新加坡节点均具备良好兼容性。若使用语音实时对话（Advanced Voice）功能，优先选择延迟低于 120ms 的日本或新加坡专线节点，以减少语音传输卡顿。</li>
+    <li><strong>Claude（Anthropic）</strong>：对 IP 洁净度与地区一致性要求最为严苛，建议优先固定美国或日本低复用率节点，切勿在短时间内频繁更换不同国家的出口 IP，否则极易触发账号风控封禁。</li>
+    <li><strong>Google Gemini 与 AI Studio</strong>：除避开香港节点外，需注意部分欧洲或特定冷门节点可能受当地合规限制而无法使用部分实验性功能，固定日本、台湾或美国节点通常最为稳妥。</li>
+    <li><strong>Cursor / GitHub Copilot</strong>：编程 IDE 在代码补全与 Agent 模式下会高频发起并发小包请求，建议开启桌面端 TUN 模式并选择低抖动的 IEPL 专线节点，确保代码流式补全不中断。</li>
+  </ul>
+
+  <h3>四、AI 账号触发风控后的应急处理流程</h3>
+  <p>
+    如果不慎因客户端自动切换至香港节点或高风险共享 IP 导致浏览器弹出地区限制提示，请勿在原会话窗口反复刷新重试：第一步，在客户端将 AI 策略组手动固定至干净的美国或日本节点；第二步，清除浏览器针对目标域名的 Cookie 与站点缓存（或开启无痕窗口测试）；第三步，如仍提示异常，可切换至备用机场的独立日本/美国专线节点重新登录，并长期保持该节点专用于 AI 业务，切勿与批量爬虫或高并发下载共用同一出口。
+  </p>
+</RankingLayout>

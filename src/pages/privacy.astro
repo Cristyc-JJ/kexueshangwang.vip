@@ -1,0 +1,21 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`隐私政策｜${SITE.titleSuffix}`}
+  description="科学上网（kexueshangwang.vip）隐私政策：静态站点不收集个人身份信息，10个实用工具均在浏览器本地运行。"
+  breadcrumbs={[{ label: '隐私政策' }]}
+>
+  <article class="lab-card-elevated prose" style="max-width:100%;">
+    <h1>隐私政策</h1>
+    <p>最后更新日期：{SITE.verifiedDate}</p>
+    <h2>1. 静态架构与零账号体系</h2>
+    <p>科学上网（kexueshangwang.vip）采用纯静态网页架构，不设用户注册系统，不要求访客提交姓名、手机号、邮箱或任何机场账号凭据。</p>
+    <h2>2. 本地交互工具数据承诺</h2>
+    <p>本站提供的 10 个交互实用工具（流量估算器、成本计算器、故障诊断助手等）全部在您的设备浏览器本地执行 JavaScript 计算，<strong>不会上传、记录或存储</strong>您的任何输入参数、订阅链接或个人配置。</p>
+    <h2>3. 第三方外链说明</h2>
+    <p>点击品牌注册入口跳转到第三方服务商官网后，您在第三方站点的数据处理受该服务商自身隐私政策约束。</p>
+  </article>
+</SidebarLayout>

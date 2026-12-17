@@ -1,0 +1,421 @@
+---
+import { BOOK_CHAPTERS } from '@/data/chapters';
+import { getBrandBySlug } from '@/data/brands';
+import { SITE } from '@/data/site';
+import BrandLogoBadge from '@/components/BrandLogoBadge.astro';
+
+const featuredChapters = BOOK_CHAPTERS.slice(0, 6);
+const featuredBrand = getBrandBySlug(SITE.primaryBrandSlug)!;
+---
+
+<section class="open-book-stage" aria-label="科学上网精装双页导览与重点机场推荐">
+  <div class="container">
+    <div class="hardcover-spread">
+      <!-- 左页：品牌标题、年度版、简介、铜版插画与核心入口 -->
+      <div class="book-leaf leaf-left">
+        <div class="leaf-meta">
+          <span class="edition-stamp">2026 — 2027 年度版</span>
+          <span class="folio-code">kexueshangwang.vip</span>
+        </div>
+
+        <h1 class="book-cover-title">科学上网：机场推荐与梯子选购指南</h1>
+        <p class="book-subtitle">科学上网 · 从网络基础认知到专线机场选型的独立中文百科</p>
+        <hr class="gold-rule" />
+
+        <p class="book-preface">
+          系统梳理跨境网络代理原理、IEPL/IPLC 专线架构、Clash 与 Shadowrocket 客户端实操，以及 12 家收录机场品牌透明档案，帮助用户独立作出消费决策。
+        </p>
+
+        <figure class="book-engraving-plate">
+          <img
+            src="/images/book-prism-engraving.jpg"
+            alt="光学棱镜与光纤网络节点铜版科普插画"
+            width="960"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>图 1-1：光学棱镜折射与多节点跨境传输拓扑示意图</figcaption>
+        </figure>
+
+        <div class="leaf-actions">
+          <a href="/guide/" class="btn btn-primary">开始阅读</a>
+          <a href="/airport/" class="btn btn-crimson">机场推荐</a>
+          <a href="/compare/" class="btn btn-porcelain">套餐对比</a>
+        </div>
+      </div>
+
+      <!-- 中央书脊装订阴影（桌面端显示，移动端隐藏） -->
+      <div class="book-spine-gutter" aria-hidden="true">
+        <div class="spine-crease"></div>
+      </div>
+
+      <!-- 右页：重点机场推荐（边缘节点专栏） + 内容目录 -->
+      <div class="book-leaf leaf-right">
+        <!-- 边缘节点 Hero 核心推荐专栏 -->
+        <div class="hero-edgenode-folio" aria-label="重点机场推荐：边缘节点">
+          <div class="hef-top">
+            <span class="hef-kicker">重点机场推荐 · 第1展示位</span>
+            <span class="hef-verified">核验：{featuredBrand.verifiedDate}</span>
+          </div>
+          <div class="hef-brand-row">
+            <BrandLogoBadge
+              name={featuredBrand.name}
+              monogram={featuredBrand.monogram}
+              accentColor={featuredBrand.accentColor}
+              logoUrl={featuredBrand.logoUrl}
+              size="md"
+            />
+            <div>
+              <h2 class="hef-title">{featuredBrand.name}</h2>
+              <p class="hef-line">{featuredBrand.lineType} · 不限同时在线设备</p>
+            </div>
+          </div>
+          <div class="hef-plans-strip">
+            <span>体验月付：<strong>¥15/50GB</strong></span>
+            <span>标准月付：<strong>¥22/120GB</strong></span>
+            <span>年付小包：<strong>¥98~108/年</strong></span>
+            <span>永久包：<strong>¥100/100GB</strong></span>
+          </div>
+          <div class="hef-actions">
+            <a href={`/brands/${featuredBrand.slug}/`} class="btn btn-porcelain">品牌档案</a>
+            <a
+              href={featuredBrand.registerUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn btn-crimson"
+            >
+              官方注册入口 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- 知识目录 -->
+        <div class="right-toc-block">
+          <div class="right-leaf-head">
+            <h2>知识目录</h2>
+            <span>十二章 · 131 页正文</span>
+          </div>
+
+          <nav aria-label="内容目录">
+            <ul class="toc-spread-list">
+              {featuredChapters.map((ch) => (
+                <li class="toc-spread-item">
+                  <a href={ch.href} class="toc-spread-link">
+                    <span class="toc-ch-num">{ch.num}</span>
+                    <span class="toc-ch-title">{ch.title}</span>
+                    <span class="toc-ch-arrow" aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="right-leaf-footer">
+            <a href="/wiki/" class="toc-appendix-link">第十章：网络技术百科（80词条）→</a>
+            <a href="/faq/" class="toc-appendix-link">第十二章：常见问题与附录（64问）→</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .open-book-stage {
+    background-color: var(--book-paper);
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  .hardcover-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--book-page);
+    border: 2px solid var(--book-cover);
+    border-radius: 6px;
+    box-shadow:
+      0 14px 36px rgba(22, 34, 51, 0.14),
+      0 0 0 5px var(--book-paper-alt),
+      0 0 0 6px var(--book-gold);
+    overflow: hidden;
+  }
+
+  @media (min-width: 960px) {
+    .hardcover-spread {
+      grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    }
+  }
+
+  .book-leaf {
+    padding: clamp(1.35rem, 3vw, 2.35rem);
+    min-width: 0;
+  }
+
+  .leaf-left {
+    background: linear-gradient(90deg, var(--book-page) 92%, #efe9dc 100%);
+  }
+
+  .leaf-right {
+    background: linear-gradient(270deg, var(--book-page) 92%, #efe9dc 100%);
+    border-top: 1px solid var(--book-rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 960px) {
+    .leaf-right {
+      border-top: none;
+    }
+  }
+
+  .book-spine-gutter {
+    display: none;
+  }
+
+  @media (min-width: 960px) {
+    .book-spine-gutter {
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(
+        90deg,
+        #dcd3c1 0%,
+        #b8ad96 35%,
+        #8e836e 50%,
+        #b8ad96 65%,
+        #dcd3c1 100%
+      );
+      box-shadow: inset 0 0 12px rgba(22, 34, 51, 0.25);
+    }
+    .spine-crease {
+      width: 2px;
+      height: 100%;
+      background-color: rgba(32, 48, 71, 0.35);
+    }
+  }
+
+  .leaf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--book-ink-faint);
+    margin-bottom: 0.75rem;
+  }
+
+  .edition-stamp {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--book-crimson);
+  }
+
+  .book-cover-title {
+    font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+    color: var(--book-cover);
+    margin-bottom: 0.35rem;
+  }
+
+  .book-subtitle {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    color: var(--book-ink-muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .gold-rule {
+    border: none;
+    border-top: 1px solid var(--book-gold);
+    margin: 0 0 0.9rem;
+  }
+
+  .book-preface {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--book-ink);
+    margin-bottom: 1rem;
+  }
+
+  .book-engraving-plate {
+    margin: 0 0 1.15rem;
+    padding: 0.45rem;
+    background-color: var(--book-paper);
+    border: 1px solid var(--book-rule-strong);
+  }
+
+  .book-engraving-plate img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .book-engraving-plate figcaption {
+    font-size: 0.78rem;
+    color: var(--book-ink-faint);
+    text-align: center;
+    padding-top: 0.35rem;
+    font-family: var(--font-serif);
+  }
+
+  .leaf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Hero 右页：边缘节点重点推荐专栏（与书籍纸张背景自然融合） */
+  .hero-edgenode-folio {
+    background-color: var(--book-paper);
+    color: var(--book-ink);
+    border: 1px solid var(--book-gold);
+    border-left: 4px solid var(--book-crimson);
+    border-radius: 4px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .hef-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .hef-kicker {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--book-crimson);
+  }
+
+  .hef-verified {
+    color: var(--book-ink-faint);
+  }
+
+  .hef-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .hef-title {
+    margin: 0 0 0.15rem;
+    font-size: 1.3rem;
+    color: var(--book-cover);
+  }
+
+  .hef-line {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--book-ink-muted);
+  }
+
+  .hef-plans-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--book-ink-muted);
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--book-rule);
+    border-bottom: 1px solid var(--book-rule);
+    margin-bottom: 0.85rem;
+  }
+
+  .hef-plans-strip strong {
+    color: var(--book-ink);
+  }
+
+  .hef-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  /* 右页目录 */
+  .right-leaf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 2px solid var(--book-cover);
+  }
+
+  .right-leaf-head h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--book-cover);
+  }
+
+  .right-leaf-head span {
+    font-size: 0.8rem;
+    color: var(--book-ink-faint);
+  }
+
+  .toc-spread-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc-spread-item {
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  .toc-spread-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.58rem 0.25rem;
+    color: var(--book-ink);
+  }
+
+  .toc-spread-link:hover {
+    background-color: var(--book-paper);
+    color: var(--book-crimson);
+    padding-left: 0.45rem;
+  }
+
+  .toc-ch-num {
+    font-family: var(--font-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--book-crimson);
+    min-width: 3.2rem;
+  }
+
+  .toc-ch-title {
+    flex: 1 1 auto;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .toc-ch-arrow {
+    color: var(--book-ink-faint);
+    font-size: 1.05rem;
+  }
+
+  .right-leaf-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--book-gold);
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .toc-appendix-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--book-cover);
+  }
+
+  .toc-appendix-link:hover {
+    color: var(--book-crimson);
+  }
+</style>

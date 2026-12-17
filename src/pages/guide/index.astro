@@ -1,0 +1,119 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`如何科学上网（五阶段完整教学中心）｜${SITE.titleSuffix}`}
+  description="科学上网五阶段系统教学中心：从认识基础概念、选择机场与梯子服务、全平台客户端配置、网络技术原理到常见故障排查。"
+  breadcrumbs={[{ label: '如何科学上网' }]}
+>
+  <div class="guide-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">五阶段学习体系 · /guide/</span>
+      <h1>如何科学上网：设备、服务与安全完整教学中心</h1>
+      <p>
+        本教学中心按认知递进分为五个阶段，帮助零基础用户在遵守当地法规与平台条款的前提下，系统掌握科学上网工具原理、服务选购、客户端配置与故障自查。
+      </p>
+    </header>
+
+    <section id="stage-1" class="lab-card stage-card">
+      <span class="badge badge-neutral">第一阶段</span>
+      <h2>认识科学上网与核心概念</h2>
+      <p>先分清“软件（壳）”与“节点服务（内容）”，理解代理、VPN、机场与节点的基本分工。</p>
+      <div class="stage-links">
+        <a href="/wiki/kexueshangwang/">科学上网是什么</a>
+        <a href="/wiki/network-proxy/">网络代理是什么</a>
+        <a href="/wiki/vpn-vs-proxy/">VPN 与代理的区别</a>
+        <a href="/wiki/airport-service/">机场是什么</a>
+        <a href="/wiki/node-server/">节点是什么</a>
+        <a href="/wiki/ladder-term/">梯子与机场的关系</a>
+        <a href="/wiki/client-vs-subscription/">客户端与订阅的区别</a>
+      </div>
+    </section>
+
+    <section id="stage-2" class="lab-card stage-card">
+      <span class="badge badge-neutral">第二阶段</span>
+      <h2>如何科学上网与选购服务</h2>
+      <p>学会根据真实月流量、设备数量与晚高峰需求评估套餐，避开低价长周期陷阱。</p>
+      <div class="stage-links">
+        <a href="/airport/">机场推荐总览</a>
+        <a href="/tools/">科学上网工具怎么选择</a>
+        <a href="/compare/">机场套餐横向对比</a>
+        <a href="/lab-tools/#traffic-estimator">月度流量估算器</a>
+        <a href="/lab-tools/#cost-per-gb">每GB成本计算器</a>
+        <a href="/wiki/exit-scam-risk/">如何评估服务风险</a>
+      </div>
+    </section>
+
+    <section id="stage-3" class="lab-card stage-card">
+      <span class="badge badge-neutral">第三阶段</span>
+      <h2>全平台客户端配置与订阅管理</h2>
+      <p>仅从官方渠道下载客户端，掌握订阅导入、规则分流模式与系统代理/TUN 切换。</p>
+      <div class="stage-links">
+        <a href="/clients/#desktop">Windows & macOS 客户端</a>
+        <a href="/clients/#mobile">iOS & Android 客户端</a>
+        <a href="/wiki/official-client-source/">官方软件来源辨识</a>
+        <a href="/wiki/subscription-link/">订阅管理与安全</a>
+        <a href="/wiki/system-proxy/">系统代理模式</a>
+        <a href="/wiki/rule-routing/">规则分流模式</a>
+      </div>
+    </section>
+
+    <section id="stage-4" class="lab-card stage-card">
+      <span class="badge badge-neutral">第四阶段</span>
+      <h2>网络线路与协议技术知识</h2>
+      <p>理解 IEPL、IPLC、BGP、DNS、延迟、丢包、抖动与流量倍率等核心工程概念。</p>
+      <div class="stage-links">
+        <a href="/wiki/iepl/">IEPL 专线</a>
+        <a href="/wiki/iplc/">IPLC 专线</a>
+        <a href="/wiki/bgp-line/">BGP 多线接入</a>
+        <a href="/wiki/dns-protocol/">DoH / DoT 加密 DNS</a>
+        <a href="/wiki/latency-ping/">延迟与测速</a>
+        <a href="/wiki/packet-loss/">丢包率</a>
+        <a href="/wiki/traffic-multiplier/">流量倍率</a>
+        <a href="/wiki/ipv4-vs-ipv6/">IPv4 与 IPv6 双栈</a>
+      </div>
+    </section>
+
+    <section id="stage-5" class="lab-card stage-card">
+      <span class="badge badge-neutral">第五阶段</span>
+      <h2>网络故障排查与安全隐私</h2>
+      <p>遇到节点超时、订阅更新失败、DNS 污染或速度异常时，按清单逐项定位修复。</p>
+      <div class="stage-links">
+        <a href="/lab-tools/#troubleshooter">交互式故障诊断助手</a>
+        <a href="/articles/troubleshooting-guide/">网络代理故障排查大全</a>
+        <a href="/wiki/dns-leak/">DNS 泄漏排查</a>
+        <a href="/wiki/privacy-logging/">服务商隐私边界</a>
+        <a href="/wiki/compliance-boundary/">法规与服务条款合规</a>
+      </div>
+    </section>
+  </div>
+</SidebarLayout>
+
+<style>
+  .guide-hub {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .stage-card h2 {
+    margin-top: 0.5rem;
+  }
+
+  .stage-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+
+  .stage-links a {
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--lab-indigo-soft);
+    color: var(--lab-indigo);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+</style>

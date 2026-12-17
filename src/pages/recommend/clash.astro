@@ -1,0 +1,48 @@
+---
+import RankingLayout from '@/layouts/RankingLayout.astro';
+---
+<RankingLayout
+  title="Clash机场推荐｜Mihomo与Clash Verge Rev通用订阅指南"
+  description="Clash机场推荐榜：梳理支持Mihomo/Clash Verge Rev通用YAML订阅的注意事项，提示自研客户端与通用订阅的兼容性区别。"
+  h1="Clash 机场推荐与通用订阅适配指南"
+  badgeText="Clash 生态 · /recommend/clash/"
+  criteria={[
+    '桌面端推荐迁移至基于 Mihomo 内核的开源 Clash Verge Rev',
+    '下单前务必核对机场是否提供标准 Clash/Mihomo 通用订阅链接',
+    '合理配置规则分流（Rule）与 Fake-IP 提升响应速度',
+  ]}
+  recommendedSlugs={['jilianyun', 'kexinyun', 'yunjiexian', 'dalaoyun', 'shandianshu']}
+  breadcrumbLabel="Clash机场"
+>
+  <h2>选购 Clash 机场的兼容性提醒</h2>
+  <p>
+    对于习惯自主掌控分流规则、使用软路由或在 Windows/macOS 上运行开源客户端的用户而言，“Clash 机场”的核心门槛在于服务商是否提供标准的 <strong>YAML 通用订阅链接</strong>。需要特别注意的是，部分品牌（如公开评测提及的速界、光年梯，以及边缘节点、神行加速的部分接入方案）更倾向于提供官方自研客户端或专属面板，对第三方通用 Clash 订阅的支持方式可能有限制（部分仅开放特定套餐或需通过面板转换）。重度 Clash Verge Rev 或 OpenWrt 软路由用户，建议在注册后先向客服或面板说明确认通用订阅支持情况，再购入月付体验包。
+  </p>
+
+  <h3>一、为什么必须从原版 Clash 迁移至 Mihomo（Clash Verge Rev）？</h3>
+  <p>
+    原版 Clash 与 Clash for Windows 早已停止上游代码维护，不仅无法识别现代机场广泛部署的 <strong>VLESS Reality、Hysteria 2、TUIC v5</strong> 等新协议字段，还会导致导入新式订阅时直接报错“Unsupported proxy type”。目前桌面端最稳妥的开源替代方案是基于 <strong>Mihomo（原 Clash.Meta）</strong> 内核的 <strong>Clash Verge Rev</strong>（支持 Windows、macOS、Linux），Android 端则可搭配 <strong>FlClash</strong> 或 <strong>Clash Meta for Android</strong>。如果您在导入订阅后发现部分节点消失或无法测速，第一步应检查客户端内核是否已切换为 Mihomo 最新版本。
+  </p>
+
+  <h3>二、Clash / Mihomo 日常部署的三项关键配置</h3>
+  <ul>
+    <li><strong>开启 Rule 规则模式，避免 Global 全局损耗</strong>：在日常使用中保持 <code>Rule</code> 模式，国内网站、网银与本地局域网流量直连（DIRECT），海外网站按策略组精准分流，既能保障国内访问速度，又能避免白白浪费机场月度流量。</li>
+    <li><strong>合理启用 Fake-IP 与 DNS 防泄漏</strong>：Mihomo 配合 <code>fake-ip</code> 模式可以跳过本地冗余 DNS 解析等待，直接由远端节点完成域名解析，显著提升网页首屏打开速度并防止运营商 DNS 污染；若使用本地开发工具或内网域名，可通过 <code>fake-ip-filter</code> 将内网后缀排除。</li>
+    <li><strong>桌面端开启 TUN 虚拟网卡模式</strong>：系统代理（System Proxy）仅对浏览器和遵循环境变量的应用生效。启用 TUN 模式后，包括终端（Git、curl、npm、docker）、Cursor、Copilot 以及桌面端游戏客户端在内的全系统流量均可被 Clash 内核接管并按规则分流。</li>
+  </ul>
+
+  <h3>三、订阅更新与节点安全管理规范</h3>
+  <p>
+    导入通用订阅链接后，建议开启“自动更新订阅（例如每 24 小时同步一次）”，以便及时获取机场新增入口或变更后的端口参数。切勿将个人带有 Token 鉴权的订阅链接粘贴到来源不明的在线订阅转换网站，防止订阅密钥泄露导致流量被第三方盗用。如需深度定制分流规则，可结合 <a href="/clients/">客户端下载与配置中心</a> 中的模板规范进行本地覆写（Merge / Script）。
+  </p>
+
+  <h3>四、Clash 订阅导入失败与节点异常排查清单</h3>
+  <p>
+    如果在 Clash Verge Rev 中遇到订阅拉取失败或节点全部显示超时，可按以下四步快速定位问题：第一，关闭本地其他正在运行的代理或系统 VPN 插件，防止端口冲突（默认混合端口通常为 <code>7890</code> 或 <code>7897</code>）导致订阅更新请求被自身拦截；第二，核对机场面板提供的订阅地址是否需要切换为“Clash/Mihomo 专用格式”，部分面板默认复制的是 Base64 通用链接，直接导入 Mihomo 会提示 YAML 解析错误；第三，检查电脑系统时间与网络标准时间误差是否在 60 秒以内，系统时间偏差会导致所有基于 TLS 的节点握手失败；第四，若处于公司内网或校园网环境，尝试在设置中关闭 IPv6 支持并开启系统绕过（Bypass）规则，避免内网网关干扰代理流量。
+  </p>
+
+  <h3>五、软路由与家庭多设备使用 Clash 订阅的注意事项</h3>
+  <p>
+    若计划将通用 Clash 订阅部署在 OpenWrt 软路由或旁路由上供全屋设备共享，选购机场前务必核实两项条件：一是服务商是否支持“不限同时在线设备数”或允许路由器内多终端并发；二是软路由设备的处理器性能是否足以支撑 Mihomo 内核在高带宽下的加解密运算，避免弱性能设备成为全屋网络瓶颈，同时建议为路由器单独配置精简分流规则以降低内存占用。
+  </p>
+</RankingLayout>

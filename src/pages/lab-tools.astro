@@ -1,0 +1,532 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { BRANDS, getAllPlansFlat } from '@/data/brands';
+
+const allPlans = getAllPlansFlat();
+const pricedPlans = allPlans.filter((p) => p.priceCny !== null);
+
+const brandFilterData = BRANDS.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  tier: b.tier,
+  lineType: b.lineType,
+  registerUrl: b.registerUrl,
+  hasUnlimitedDevices: b.deviceLimitSummary.includes('不限'),
+  hasOnetime: b.plans.some((p) => p.cycle === 'onetime'),
+  hasAnnualUnder110: b.plans.some((p) => p.cycle === 'annual' && p.priceCny !== null && p.priceCny <= 110),
+  minMonthlyPrice: Math.min(
+    ...b.plans.filter((p) => p.cycle === 'monthly' && p.priceCny !== null).map((p) => p.priceCny as number),
+    9999
+  ),
+}));
+---
+
+<ToolLayout
+  title="科学上网实用工具中心（10个交互工作台）"
+  description="提供月度流量估算器、机场套餐对比器、每GB成本计算器、月付年付比较器、线路知识比较器、客户端兼容性查询器、品牌筛选器、购买清单、故障诊断助手与实际使用成本计算器。"
+  toolName="实用工具工作台（10合1）"
+  toolBadge="10个真实交互工具"
+>
+  <nav class="tools-anchor-nav" aria-label="工具快速跳转">
+    <a href="#traffic-estimator">1. 月度流量估算器</a>
+    <a href="#plan-comparator">2. 机场套餐对比器</a>
+    <a href="#cost-per-gb">3. 每GB成本计算器</a>
+    <a href="#cycle-compare">4. 月付年付比较器</a>
+    <a href="#line-compare">5. 线路知识比较器</a>
+    <a href="#client-compat">6. 客户端兼容性查询</a>
+    <a href="#brand-filter">7. 品牌条件筛选器</a>
+    <a href="#buy-checklist">8. 订阅购买清单</a>
+    <a href="#troubleshooter">9. 故障诊断助手</a>
+    <a href="#real-cost">10. 实际使用成本计算器</a>
+  </nav>
+
+  <div class="tools-stack">
+    <!-- 1. 月度流量估算器 -->
+    <section id="traffic-estimator" class="lab-card tool-panel">
+      <h2>1. 月度流量估算器</h2>
+      <p>根据您的日常使用习惯估算每月真实代理流量需求（规则分流模式下国内流量不计入）。</p>
+      <div class="tool-form-grid">
+        <label>
+          网页检索与 AI 对话（小时/天）
+          <input type="number" id="te-web" value="2" min="0" max="24" step="0.5" />
+        </label>
+        <label>
+          1080p 流媒体观看（小时/天）
+          <input type="number" id="te-hd" value="1" min="0" max="24" step="0.5" />
+        </label>
+        <label>
+          4K 超高清视频（小时/周）
+          <input type="number" id="te-4k" value="2" min="0" max="168" step="1" />
+        </label>
+        <label>
+          大文件/开发包下载（GB/月）
+          <input type="number" id="te-dl" value="10" min="0" max="2000" step="5" />
+        </label>
+        <label>
+          主力节点流量倍率
+          <select id="te-mult">
+            <option value="1" selected>1× 倍率</option>
+            <option value="1.5">1.5× 倍率</option>
+            <option value="2">2× 倍率</option>
+          </select>
+        </label>
+      </div>
+      <div class="tool-result" id="te-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. 机场套餐对比器 -->
+    <section id="plan-comparator" class="lab-card tool-panel">
+      <h2>2. 机场套餐对比器</h2>
+      <p>从收录的 12 家品牌真实套餐库中任选两项进行横向参数对比。</p>
+      <div class="tool-form-grid">
+        <label>
+          对比方案 A
+          <select id="pc-a">
+            {pricedPlans.map((p, idx) => (
+              <option value={idx} selected={idx === 1}>{p.brandName} · {p.name} ({p.priceNote})</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          对比方案 B
+          <select id="pc-b">
+            {pricedPlans.map((p, idx) => (
+              <option value={idx} selected={idx === 10}>{p.brandName} · {p.name} ({p.priceNote})</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap" id="pc-output"></div>
+    </section>
+
+    <!-- 3. 每GB流量成本计算器 -->
+    <section id="cost-per-gb" class="lab-card tool-panel">
+      <h2>3. 每GB流量成本计算器</h2>
+      <p>计入节点流量倍率与年付月均折算，得出真实每 GB 消费单价。</p>
+      <div class="tool-form-grid">
+        <label>套餐实付金额（元）<input type="number" id="cg-price" value="22" min="1" step="1" /></label>
+        <label>周期月数（月付填1，年付填12）<input type="number" id="cg-months" value="1" min="1" max="36" step="1" /></label>
+        <label>每月标称流量（GB）<input type="number" id="cg-gb" value="120" min="1" step="10" /></label>
+        <label>主力节点平均倍率<input type="number" id="cg-mult" value="1" min="0.1" max="10" step="0.1" /></label>
+      </div>
+      <div class="tool-result" id="cg-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. 月付年付成本比较器 -->
+    <section id="cycle-compare" class="lab-card tool-panel">
+      <h2>4. 月付年付成本比较器</h2>
+      <p>对比连续月付 12 个月与直接购买年付套餐的价差、回本周期及风险建议。</p>
+      <div class="tool-form-grid">
+        <label>月付单价（元/月）<input type="number" id="cc-monthly" value="22" min="1" step="1" /></label>
+        <label>年付总价（元/年）<input type="number" id="cc-annual" value="198" min="1" step="1" /></label>
+      </div>
+      <div class="tool-result" id="cc-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 5. 网络线路知识比较器 -->
+    <section id="line-compare" class="lab-card tool-panel">
+      <h2>5. 网络线路知识比较器</h2>
+      <p>选择两种常见跨境传输架构，对比其过境方式、晚高峰抗拥堵能力与适用场景。</p>
+      <div class="tool-form-grid">
+        <label>
+          线路架构 A
+          <select id="lc-a">
+            <option value="iepl" selected>IEPL / IPLC 专线</option>
+            <option value="bgp">BGP 公网中转</option>
+            <option value="cn2">CN2 GIA / AS9929 精品直连</option>
+            <option value="direct">普通 163/4837 直连</option>
+          </select>
+        </label>
+        <label>
+          线路架构 B
+          <select id="lc-b">
+            <option value="iepl">IEPL / IPLC 专线</option>
+            <option value="bgp" selected>BGP 公网中转</option>
+            <option value="cn2">CN2 GIA / AS9929 精品直连</option>
+            <option value="direct">普通 163/4837 直连</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap" id="lc-output"></div>
+    </section>
+
+    <!-- 6. 客户端兼容性查询器 -->
+    <section id="client-compat" class="lab-card tool-panel">
+      <h2>6. 客户端兼容性查询器</h2>
+      <p>根据您的操作系统与节点协议，查询匹配的开源或正版客户端及官方获取路径。</p>
+      <div class="tool-form-grid">
+        <label>
+          设备系统
+          <select id="cc-os">
+            <option value="windows">Windows</option>
+            <option value="macos">macOS</option>
+            <option value="ios">iOS / iPadOS</option>
+            <option value="android">Android</option>
+            <option value="linux">Linux / 软路由</option>
+          </select>
+        </label>
+        <label>
+          节点协议
+          <select id="cc-proto">
+            <option value="ss">Shadowsocks (AEAD)</option>
+            <option value="vless">VLESS (TLS / Reality)</option>
+            <option value="trojan">Trojan</option>
+            <option value="hy2">Hysteria 2 / TUIC</option>
+          </select>
+        </label>
+      </div>
+      <div class="tool-result" id="cc-compat-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 7. 机场品牌条件筛选器 -->
+    <section id="brand-filter" class="lab-card tool-panel">
+      <h2>7. 机场品牌条件筛选器</h2>
+      <p>按预算门槛、设备限制或一次性不限时需求筛选 12 家收录品牌。</p>
+      <div class="tool-form-grid">
+        <label>
+          预算与周期条件
+          <select id="bf-budget">
+            <option value="all">全部 12 家品牌</option>
+            <option value="m20">月付入门 ≤ ¥20</option>
+            <option value="annual100">提供约 ¥96–108 年付小包</option>
+            <option value="onetime">提供一次性不限时流量包</option>
+            <option value="unlimited">公开资料标注不限设备数</option>
+          </select>
+        </label>
+      </div>
+      <div id="bf-output" class="bf-results"></div>
+    </section>
+
+    <!-- 8. 订阅购买需求清单 -->
+    <section id="buy-checklist" class="lab-card tool-panel">
+      <h2>8. 订阅购买需求清单（下单前核对）</h2>
+      <p>勾选您已确认的准备项，降低买错客户端不兼容或长周期踩坑的概率。</p>
+      <div class="checklist-items">
+        <label class="chk-row"><input type="checkbox" class="bc-chk" /> 我已确认本地设备安装好了正版/官方开源客户端，或接受官方专属客户端</label>
+        <label class="chk-row"><input type="checkbox" class="bc-chk" /> 我计划首次先购买月付或体验小包，在晚高峰（20:00–24:00）实测后再决定续费</label>
+        <label class="chk-row"><input type="checkbox" class="bc-chk" /> 我已核对套餐流量倍率（1× 或高倍率）与重置周期</label>
+        <label class="chk-row"><input type="checkbox" class="bc-chk" /> 若需使用 ChatGPT/Claude/Gemini，我已知晓需选择美/日/新/台而非香港节点</label>
+        <label class="chk-row"><input type="checkbox" class="bc-chk" /> 我使用独立邮箱与高强度密码注册，且不向他人泄露订阅链接</label>
+      </div>
+      <div class="tool-result" id="bc-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 9. 网络故障诊断流程助手 -->
+    <section id="troubleshooter" class="lab-card tool-panel">
+      <h2>9. 网络故障诊断流程助手</h2>
+      <p>选择当前遇到的具体网络症状，获取分步排查建议。</p>
+      <div class="tool-form-grid">
+        <label>
+          当前症状
+          <select id="ts-symptom">
+            <option value="timeout">节点全部显示超时（Timeout）</option>
+            <option value="sub">订阅链接更新失败 / 拉取报错</option>
+            <option value="cn-slow">开启代理后国内网站变慢或打不开</option>
+            <option value="ai-block">能上 Google，但 ChatGPT/Claude 提示地区受限</option>
+            <option value="cli-fail">浏览器正常，但 Git / npm / 终端命令行超时</option>
+          </select>
+        </label>
+      </div>
+      <div class="tool-result" id="ts-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 10. 机场实际使用成本计算器 -->
+    <section id="real-cost" class="lab-card tool-panel">
+      <h2>10. 机场实际使用成本计算器</h2>
+      <p>合并“主力周期套餐 + 备用不限时流量包 + 优惠码折扣”测算年度真实总支出。</p>
+      <div class="tool-form-grid">
+        <label>主力套餐月均支出（元）<input type="number" id="rc-main" value="22" min="0" step="1" /></label>
+        <label>首单/续费平均折扣（如 0.85 表示85折，1表示原价）<input type="number" id="rc-disc" value="1" min="0.1" max="1" step="0.05" /></label>
+        <label>备用一次性流量包年摊成本（元/年）<input type="number" id="rc-backup" value="100" min="0" step="10" /></label>
+      </div>
+      <div class="tool-result" id="rc-output" aria-live="polite"></div>
+    </section>
+  </div>
+</ToolLayout>
+
+<script define:vars={{ pricedPlans, brandFilterData }}>
+  // 1. 月度流量估算器
+  function calcTraffic() {
+    const web = Number(document.getElementById('te-web').value || 0);
+    const hd = Number(document.getElementById('te-hd').value || 0);
+    const k4 = Number(document.getElementById('te-4k').value || 0);
+    const dl = Number(document.getElementById('te-dl').value || 0);
+    const mult = Number(document.getElementById('te-mult').value || 1);
+
+    const rawGb = web * 30 * 0.15 + hd * 30 * 1.8 + k4 * 4.3 * 7 + dl;
+    const billedGb = Math.ceil(rawGb * mult);
+    let tier = '50GB–60GB 轻量月付或年付小包';
+    if (billedGb > 60 && billedGb <= 150) tier = '120GB–150GB 标准月付档';
+    else if (billedGb > 150 && billedGb <= 300) tier = '200GB–300GB 进阶流媒体档';
+    else if (billedGb > 300) tier = '500GB–1TB 高吞吐档';
+
+    document.getElementById('te-output').innerHTML =
+      `预估真实消耗：<strong>${rawGb.toFixed(1)} GB/月</strong> · 计入 ${mult}× 倍率后建议配额：<strong>${billedGb} GB/月</strong>（推荐档位：${tier}）`;
+  }
+  ['te-web', 'te-hd', 'te-4k', 'te-dl', 'te-mult'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', calcTraffic)
+  );
+  calcTraffic();
+
+  // 2. 机场套餐对比器
+  function renderPlanCompare() {
+    const a = pricedPlans[Number(document.getElementById('pc-a').value)];
+    const b = pricedPlans[Number(document.getElementById('pc-b').value)];
+    if (!a || !b) return;
+    document.getElementById('pc-output').innerHTML = `
+      <table class="lab-table">
+        <thead><tr><th>对比维度</th><th>${a.brandName} · ${a.name}</th><th>${b.brandName} · ${b.name}</th></tr></thead>
+        <tbody>
+          <tr><td>付费周期</td><td>${a.cycleLabel}</td><td>${b.cycleLabel}</td></tr>
+          <tr><td>参考价格</td><td>${a.priceNote}</td><td>${b.priceNote}</td></tr>
+          <tr><td>流量配额</td><td>${a.trafficNote}</td><td>${b.trafficNote}</td></tr>
+          <tr><td>折合每GB</td><td>${a.pricePerGb !== null ? '¥' + a.pricePerGb + '/GB' : '待核验'}</td><td>${b.pricePerGb !== null ? '¥' + b.pricePerGb + '/GB' : '待核验'}</td></tr>
+          <tr><td>线路类型</td><td>${a.lineType}</td><td>${b.lineType}</td></tr>
+          <tr><td>设备限制</td><td>${a.deviceLimit}</td><td>${b.deviceLimit}</td></tr>
+          <tr><td>档案链接</td><td><a href="/brands/${a.brandSlug}/">查看${a.brandName}档案</a></td><td><a href="/brands/${b.brandSlug}/">查看${b.brandName}档案</a></td></tr>
+        </tbody>
+      </table>`;
+  }
+  document.getElementById('pc-a')?.addEventListener('change', renderPlanCompare);
+  document.getElementById('pc-b')?.addEventListener('change', renderPlanCompare);
+  renderPlanCompare();
+
+  // 3. 每GB成本计算器
+  function calcCostPerGb() {
+    const p = Number(document.getElementById('cg-price').value || 0);
+    const m = Math.max(1, Number(document.getElementById('cg-months').value || 1));
+    const gb = Math.max(1, Number(document.getElementById('cg-gb').value || 1));
+    const mult = Math.max(0.1, Number(document.getElementById('cg-mult').value || 1));
+    const monthlyCost = p / m;
+    const effectiveGb = gb / mult;
+    const perGb = monthlyCost / effectiveGb;
+    document.getElementById('cg-output').innerHTML =
+      `折合月均花费：<strong>¥${monthlyCost.toFixed(2)}/月</strong> · 实际可用有效流量：<strong>${effectiveGb.toFixed(1)} GB</strong> · 真实每GB单价：<strong>¥${perGb.toFixed(3)} / GB</strong>`;
+  }
+  ['cg-price', 'cg-months', 'cg-gb', 'cg-mult'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', calcCostPerGb)
+  );
+  calcCostPerGb();
+
+  // 4. 月付年付比较器
+  function calcCycleCompare() {
+    const m = Number(document.getElementById('cc-monthly').value || 0);
+    const a = Number(document.getElementById('cc-annual').value || 0);
+    const yearByMonth = m * 12;
+    const diff = yearByMonth - a;
+    const breakEven = m > 0 ? (a / m).toFixed(1) : '0';
+    document.getElementById('cc-output').innerHTML =
+      `连续月付12个月总计 <strong>¥${yearByMonth}</strong>，相比年付（¥${a}）差额 <strong>¥${diff}</strong>，年付约使用 <strong>${breakEven} 个月</strong>回本。建议：首次购买先月付实测 1 个月再考虑年付。`;
+  }
+  ['cc-monthly', 'cc-annual'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', calcCycleCompare)
+  );
+  calcCycleCompare();
+
+  // 5. 线路知识比较器
+  const lineSpecs = {
+    iepl: { name: 'IEPL / IPLC 专线', path: '点对点内网专线过境', peak: '优秀（不受公网拥堵队列影响）', cost: '中高（¥15–50/月起）', fit: '晚高峰主力办公、AI 与 4K 流媒体' },
+    bgp: { name: 'BGP 公网中转', path: '国内多线骨干中转机 + 公网隧道', peak: '中等（依赖入口带宽冗余）', cost: '较低（¥10–25/月）', fit: '高性价比日常浏览与轻中度使用' },
+    cn2: { name: 'CN2 GIA / AS9929', path: '运营商政企精品公网直连', peak: '较好（受各自运营商去回程匹配影响）', cost: '较高（自建 VPS 成本较高）', fit: '开发者自建独享 IP 节点' },
+    direct: { name: '普通 163/4837 直连', path: '普通民用国际出口直连', peak: '较差（20:00–24:00 易高丢包）', cost: '最低', fit: '非高峰期临时测试或极低预算备用' },
+  };
+  function renderLineCompare() {
+    const a = lineSpecs[document.getElementById('lc-a').value];
+    const b = lineSpecs[document.getElementById('lc-b').value];
+    document.getElementById('lc-output').innerHTML = `
+      <table class="lab-table">
+        <thead><tr><th>技术维度</th><th>${a.name}</th><th>${b.name}</th></tr></thead>
+        <tbody>
+          <tr><td>传输路径</td><td>${a.path}</td><td>${b.path}</td></tr>
+          <tr><td>晚高峰抗拥堵</td><td>${a.peak}</td><td>${b.peak}</td></tr>
+          <tr><td>典型成本区间</td><td>${a.cost}</td><td>${b.cost}</td></tr>
+          <tr><td>适用场景</td><td>${a.fit}</td><td>${b.fit}</td></tr>
+        </tbody>
+      </table>`;
+  }
+  document.getElementById('lc-a')?.addEventListener('change', renderLineCompare);
+  document.getElementById('lc-b')?.addEventListener('change', renderLineCompare);
+  renderLineCompare();
+
+  // 6. 客户端兼容性查询器
+  const clientDb = {
+    windows: { ss: 'Clash Verge Rev / v2rayN', vless: 'Clash Verge Rev (Mihomo) / v2rayN (Xray)', trojan: 'Clash Verge Rev / v2rayN', hy2: 'Clash Verge Rev (Mihomo) / v2rayN (Sing-box/Mihomo)' },
+    macos: { ss: 'Clash Verge Rev / Stash', vless: 'Clash Verge Rev / Sing-box', trojan: 'Clash Verge Rev / Stash', hy2: 'Clash Verge Rev / Sing-box' },
+    ios: { ss: 'Shadowrocket (小火箭) / Stash / Loon', vless: 'Shadowrocket / Sing-box', trojan: 'Shadowrocket / Stash', hy2: 'Shadowrocket (最新版) / Sing-box' },
+    android: { ss: 'FlClash / Clash Meta for Android / v2rayNG', vless: 'v2rayNG / NekoBox / FlClash', trojan: 'FlClash / NekoBox', hy2: 'NekoBox / FlClash / v2rayNG' },
+    linux: { ss: 'Clash Verge Rev / Mihomo / Sing-box', vless: 'Mihomo / Sing-box / Xray-core', trojan: 'Mihomo / Sing-box', hy2: 'Mihomo / Sing-box' },
+  };
+  function renderCompat() {
+    const os = document.getElementById('cc-os').value;
+    const proto = document.getElementById('cc-proto').value;
+    const rec = clientDb[os]?.[proto] || '请核对机场官方客户端说明';
+    document.getElementById('cc-compat-output').innerHTML =
+      `推荐客户端：<strong>${rec}</strong>（注意：部分机场仅支持官方自研客户端，购买前请确认是否提供通用订阅；开源软件请仅从 GitHub Releases 或海外正版 App Store 获取）。`;
+  }
+  document.getElementById('cc-os')?.addEventListener('change', renderCompat);
+  document.getElementById('cc-proto')?.addEventListener('change', renderCompat);
+  renderCompat();
+
+  // 7. 品牌筛选器
+  function renderBrandFilter() {
+    const cond = document.getElementById('bf-budget').value;
+    const matched = brandFilterData.filter((b) => {
+      if (cond === 'm20') return b.minMonthlyPrice <= 20;
+      if (cond === 'annual100') return b.hasAnnualUnder110;
+      if (cond === 'onetime') return b.hasOnetime;
+      if (cond === 'unlimited') return b.hasUnlimitedDevices;
+      return true;
+    });
+    document.getElementById('bf-output').innerHTML = matched
+      .map(
+        (b) => `<div class="bf-chip">
+          <strong><a href="/brands/${b.slug}/">${b.name}</a></strong>
+          <span>${b.tier === 'featured' ? '唯一主推' : '普通收录'} · ${b.lineType}</span>
+          <a href="${b.registerUrl}" target="_blank" rel="sponsored noopener noreferrer">官网入口 ↗</a>
+        </div>`
+      )
+      .join('');
+  }
+  document.getElementById('bf-budget')?.addEventListener('change', renderBrandFilter);
+  renderBrandFilter();
+
+  // 8. 购买清单
+  function updateChecklist() {
+    const boxes = Array.from(document.querySelectorAll('.bc-chk'));
+    const done = boxes.filter((x) => x.checked).length;
+    document.getElementById('bc-output').innerHTML =
+      `已完成核对 <strong>${done} / ${boxes.length}</strong> 项。${done === boxes.length ? '准备充分，可优先选择月付体验包开始实测。' : '建议全部勾选确认后再下单，避免兼容性或售后纠纷。'}`;
+  }
+  document.querySelectorAll('.bc-chk').forEach((el) => el.addEventListener('change', updateChecklist));
+  updateChecklist();
+
+  // 9. 故障诊断助手
+  const symptomGuide = {
+    timeout: '1) 检查电脑/手机系统时间是否已开启自动同步（误差超过90秒会导致 TLS/VMess 全部超时）；2) 确认套餐未到期且流量未耗尽；3) 更新一次订阅获取最新节点端口。',
+    sub: '1) 确认订阅链接复制完整无多余空格；2) 尝试先开启任意可用节点再更新订阅，或使用机场备用发布页地址；3) 检查客户端版本是否过旧无法解析 VLESS/Hysteria2。',
+    'cn-slow': '1) 立即将客户端从“全局（Global）”切换为“规则（Rule）”模式；2) 若已关闭客户端但仍断网，检查系统网络设置里是否残留了 127.0.0.1 代理端口。',
+    'ai-block': '1) 香港节点通常无法使用 ChatGPT/Claude/Gemini，请切换至美国、日本、新加坡或台湾节点；2) 在客户端将 AI 规则固定到单一国家节点，不要使用自动测速频繁跳变 IP。',
+    'cli-fail': '多数终端 CLI 工具不读取图形界面系统代理。请在客户端开启“TUN 模式”，或在终端执行 export https_proxy=http://127.0.0.1:7890。',
+  };
+  function renderTroubleshoot() {
+    const val = document.getElementById('ts-symptom').value;
+    document.getElementById('ts-output').innerHTML = `<strong>排查建议：</strong>${symptomGuide[val]}`;
+  }
+  document.getElementById('ts-symptom')?.addEventListener('change', renderTroubleshoot);
+  renderTroubleshoot();
+
+  // 10. 实际使用成本计算器
+  function calcRealCost() {
+    const main = Number(document.getElementById('rc-main').value || 0);
+    const disc = Number(document.getElementById('rc-disc').value || 1);
+    const backup = Number(document.getElementById('rc-backup').value || 0);
+    const annual = main * 12 * disc + backup;
+    const monthly = annual / 12;
+    document.getElementById('rc-output').innerHTML =
+      `含备用冗余方案的真实年度总支出：<strong>¥${annual.toFixed(0)} / 年</strong>（折合月均 <strong>¥${monthly.toFixed(2)} / 月</strong>）。`;
+  }
+  ['rc-main', 'rc-disc', 'rc-backup'].forEach((id) =>
+    document.getElementById(id)?.addEventListener('input', calcRealCost)
+  );
+  calcRealCost();
+</script>
+
+<style>
+  .tools-anchor-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .tools-anchor-nav a {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--lab-porcelain-alt);
+    border: 1px solid var(--lab-titanium-100);
+    font-size: 0.84rem;
+    color: var(--lab-ink-800);
+    font-weight: 600;
+  }
+
+  .tools-anchor-nav a:hover {
+    background-color: var(--lab-indigo-soft);
+    color: var(--lab-indigo);
+  }
+
+  .tools-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .tool-panel h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .tool-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--lab-ink-700);
+  }
+
+  .tool-form-grid input,
+  .tool-form-grid select {
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--lab-titanium-200);
+    background-color: var(--lab-surface);
+    color: var(--lab-ink-900);
+    font-size: 0.92rem;
+  }
+
+  .tool-result {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--lab-indigo-soft);
+    border: 1px solid var(--lab-indigo-border);
+    color: var(--lab-ink-900);
+    font-size: 0.94rem;
+  }
+
+  .bf-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .bf-results :global(.bf-chip) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--lab-titanium-100);
+    background-color: var(--lab-porcelain);
+    font-size: 0.86rem;
+  }
+
+  .checklist-items {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--lab-ink-800);
+    cursor: pointer;
+  }
+</style>

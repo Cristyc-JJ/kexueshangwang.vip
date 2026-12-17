@@ -1,0 +1,780 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import BrandLogoBadge from '@/components/BrandLogoBadge.astro';
+import { BRANDS, getBrandBySlug, getAllPlansFlat } from '@/data/brands';
+import { WIKI_ENTRIES } from '@/data/wiki';
+import { FAQS } from '@/data/faqs';
+import { UPDATE_LOGS } from '@/data/updates';
+import { SITE } from '@/data/site';
+
+const featuredBrand = getBrandBySlug(SITE.primaryBrandSlug)!;
+const allArticles = (await getCollection('articles')).sort(
+  (a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99)
+);
+const topPlans = getAllPlansFlat().filter((p) => p.priceCny !== null).slice(0, 8);
+const topFaqs = FAQS.slice(0, 6);
+
+const homeTitle = '科学上网｜2026-2027机场推荐、梯子推荐与科学上网工具指南';
+const homeDesc =
+  '科学上网提供2026及2027科学上网指南、机场推荐、梯子推荐、科学上网工具、机场套餐对比、Clash及小火箭客户端教程，帮助用户了解网络服务与选择合适的机场订阅。';
+---
+
+<BaseLayout title={homeTitle} description={homeDesc} canonicalPath="/">
+  <!-- 1. 精装双页封面、边缘节点重点推荐与知识目录 -->
+  <Hero />
+
+  <!-- 2. 阅读指南 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-guide">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">卷首导读 · 阅读指南</span>
+        <h2 id="ch-guide">从概念到选购的四阶段阅读路径</h2>
+      </div>
+      <a href="/guide/" class="chapter-more-link">进入第一章完整教学 →</a>
+    </div>
+    <ol class="reading-steps-strip">
+      <li>
+        <span class="step-roman">I</span>
+        <h3>区分客户端与订阅</h3>
+        <p>理解开源代理软件（壳）与远端节点订阅（服务）的分工，远离来历不明的破解包。</p>
+      </li>
+      <li>
+        <span class="step-roman">II</span>
+        <h3>先月付小额试错</h3>
+        <p>同一线路在不同城市宽带的晚高峰表现差异很大，首次购买务必选择月付体验。</p>
+      </li>
+      <li>
+        <span class="step-roman">III</span>
+        <h3>核对倍率与客户端</h3>
+        <p>确认 1× 倍率与是否支持 Clash/小火箭通用订阅，避免买完后发现设备不兼容。</p>
+      </li>
+      <li>
+        <span class="step-roman">IV</span>
+        <h3>启用规则分流</h3>
+        <p>日常保持在 Rule 模式，国内直连、海外走节点，兼顾响应速度与流量配额。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 3 & 4. 2027 与 2026 科学上网年度章节（双栏书籍跨页） -->
+  <section class="book-chapter-band container" aria-labelledby="ch-annual">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">第二章 · 年度演进与前瞻</span>
+        <h2 id="ch-annual">2027 科学上网前瞻与 2026 年度回顾</h2>
+      </div>
+      <a href="/ranking/" class="chapter-more-link">查看分类榜单章节 →</a>
+    </div>
+    <div class="book-two-leaf">
+      <article class="book-sheet">
+        <span class="badge badge-amber">面向 2027 选购指南</span>
+        <h3 style="margin-top:0.55rem;">2027科学上网与机场选购策略</h3>
+        <p>
+          立足 2026 年底已核验事实，聚焦 Mihomo / Sing-box 现代协议迁移、IEPL 专线抗晚高峰与“主力月付 + 备用不限时包”的冗余模型，不虚构未发生测试。
+        </p>
+        <div class="leaf-btn-row">
+          <a href="/2027/" class="btn btn-primary">2027科学上网指南</a>
+          <a href="/airport/2027/" class="btn btn-porcelain">2027机场推荐</a>
+        </div>
+      </article>
+      <article class="book-sheet">
+        <span class="badge badge-indigo">2026 年度回顾</span>
+        <h3 style="margin-top:0.55rem;">2026科学上网年度回顾与盘点</h3>
+        <p>
+          总结 2026 年 AI 工具成为核心刚需、IEPL/IPLC 专线普及、以及各品牌价格带向 ¥15–25 月付与 ¥96 年付小包收敛的行业格局。
+        </p>
+        <div class="leaf-btn-row">
+          <a href="/2026/" class="btn btn-porcelain">2026科学上网回顾</a>
+          <a href="/airport/2026/" class="btn btn-porcelain">2026机场推荐</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. 边缘节点重点推荐专刊（半页深海墨蓝插图说明 + 半页产品资料） -->
+  <section class="book-chapter-band container" aria-labelledby="ch-edgenode">
+    <div class="edgenode-monograph">
+      <div class="edgenode-plate">
+        <span class="badge badge-amber">第三章专刊 · 全站唯一重点推荐</span>
+        <div class="edgenode-title-row">
+          <BrandLogoBadge name={featuredBrand.name} monogram={featuredBrand.monogram} accentColor={featuredBrand.accentColor} logoUrl={featuredBrand.logoUrl} size="lg" />
+          <div>
+            <h2 id="ch-edgenode">{featuredBrand.name}</h2>
+            <p class="edgenode-sub">{featuredBrand.tagline}</p>
+          </div>
+        </div>
+        <p>{featuredBrand.summary}</p>
+        <p class="edgenode-caution">
+          <strong>客观限制说明：</strong>{featuredBrand.limitations[0]}（商业展示位不代表客观测速排名，首次建议先买 ¥15/月体验小包实测）
+        </p>
+        <div class="leaf-btn-row">
+          <a href={`/brands/${featuredBrand.slug}/`} class="btn btn-porcelain">进入边缘节点完整档案</a>
+          <a href={featuredBrand.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-crimson">官方注册入口 ↗</a>
+        </div>
+      </div>
+
+      <div class="edgenode-spec-folio">
+        <h3>核验线路与主要套餐摘要</h3>
+        <dl class="spec-dl">
+          <div><dt>传输架构</dt><dd>{featuredBrand.lineType}</dd></div>
+          <div><dt>体验月付</dt><dd>¥15 / 月（50GB）</dd></div>
+          <div><dt>极界标准</dt><dd>¥22 / 月（120GB）</dd></div>
+          <div><dt>极界专享</dt><dd>¥35 / 月（200GB）</dd></div>
+          <div><dt>年付小包</dt><dd>¥98~108 / 年（45GB/月）</dd></div>
+          <div><dt>永久不限时</dt><dd>¥100 / 100GB · ¥399 / 450GB</dd></div>
+          <div><dt>设备限制</dt><dd>不限同时在线设备</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 机场推荐纵向目录（印刷细线列表，非卡片网格） -->
+  <section class="book-chapter-band container" aria-labelledby="ch-airport-dir">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">第三章 · 专刊目录</span>
+        <h2 id="ch-airport-dir">机场推荐纵向目录（商业展示与客观档案分离）</h2>
+      </div>
+      <a href="/airport/" class="chapter-more-link">查看全部机场推荐 →</a>
+    </div>
+    <div class="book-sheet">
+      {BRANDS.slice(0, 6).map((b) => (
+        <article class="folio-brand-row">
+          <div class="fbr-left">
+            <BrandLogoBadge name={b.name} monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} size="sm" />
+            <div>
+              <h3><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+              <span class="fbr-tag">{b.tier === 'featured' ? '唯一主推' : '普通收录'} · {b.lineType}</span>
+            </div>
+          </div>
+          <p class="fbr-mid">{b.summary}</p>
+          <div class="fbr-right">
+            <a href={`/brands/${b.slug}/`} class="btn btn-porcelain">品牌档案</a>
+            <a href={b.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amber">官网入口 ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7 & 8. 分类榜单章节 + 梯子推荐购买指南 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-rankings">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">第四章与第五章 · 分类榜单与梯子选购</span>
+        <h2 id="ch-rankings">按稳定性、预算、AI 与客户端分类选购</h2>
+      </div>
+      <a href="/ladder/" class="chapter-more-link">进入第四章：梯子推荐 →</a>
+    </div>
+    <div class="book-sheet index-directory-grid">
+      <a href="/recommend/stable/" class="dir-entry"><strong>稳定机场推荐</strong><span>IEPL/IPLC 专线与晚高峰抗拥堵</span></a>
+      <a href="/recommend/cheap/" class="dir-entry"><strong>便宜梯子推荐</strong><span>¥15 月付体验与 ¥96 年付小包</span></a>
+      <a href="/recommend/value/" class="dir-entry"><strong>性价比机场</strong><span>1× 倍率与单位 GB 成本平衡</span></a>
+      <a href="/recommend/high-speed/" class="dir-entry"><strong>高速机场推荐</strong><span>4K 流媒体与大吞吐带宽</span></a>
+      <a href="/recommend/ai/" class="dir-entry"><strong>AI 机场选购</strong><span>ChatGPT / Claude / Gemini 地区规范</span></a>
+      <a href="/recommend/iplc/" class="dir-entry"><strong>IPLC / IEPL 专线</strong><span>点对点内网传输架构解析</span></a>
+      <a href="/recommend/clash/" class="dir-entry"><strong>Clash 机场指南</strong><span>Mihomo / Clash Verge Rev 适配</span></a>
+      <a href="/recommend/shadowrocket/" class="dir-entry"><strong>小火箭机场指南</strong><span>iOS Shadowrocket 订阅配置</span></a>
+    </div>
+  </section>
+
+  <!-- 9. 科学上网方法对比 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-methods">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">技术对照表</span>
+        <h2 id="ch-methods">主流科学上网方法客观对比</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="lab-table">
+        <thead>
+          <tr><th>方案类型</th><th>传输架构</th><th>晚高峰稳定性</th><th>配置难度</th><th>典型月成本</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>IEPL/IPLC 专线机场</strong></td><td>点对点专线内网</td><td>较高</td><td>低</td><td>¥15 ~ ¥50/月</td></tr>
+          <tr><td><strong>BGP 公网中转机场</strong></td><td>国内骨干中转 + 公网</td><td>中等</td><td>低</td><td>¥10 ~ ¥25/月</td></tr>
+          <tr><td><strong>传统商业 VPN</strong></td><td>海外自建服务器</td><td>易受公网波动影响</td><td>极低</td><td>¥30 ~ ¥80/月</td></tr>
+          <tr><td><strong>自建海外 VPS</strong></td><td>CN2 GIA / 9929 / 直连</td><td>视线路成本而定</td><td>高</td><td>¥35 ~ ¥150/月</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. 12家机场品牌图鉴 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-atlas">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">第七章 · 品牌图鉴</span>
+        <h2 id="ch-atlas">12家收录机场品牌全览</h2>
+      </div>
+      <a href="/brands/" class="chapter-more-link">查看全部品牌档案 →</a>
+    </div>
+    <div class="book-sheet atlas-index-table">
+      {BRANDS.map((b, idx) => (
+        <a href={`/brands/${b.slug}/`} class="atlas-index-item">
+          <span class="atlas-num">{String(idx + 1).padStart(2, '0')}</span>
+          <strong>{b.name}</strong>
+          <span class="atlas-meta">{b.tier === 'featured' ? '唯一主推' : b.lineType}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 11. 套餐与价格数据附录 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-plans">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">第八章 · 数据附录</span>
+        <h2 id="ch-plans">机场套餐价格与流量数据库摘要</h2>
+      </div>
+      <a href="/compare/" class="chapter-more-link">查看全部 38 项套餐对比 →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="lab-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐名称</th><th>周期</th><th>参考价格</th><th>流量配额</th><th>折合每GB</th></tr>
+        </thead>
+        <tbody>
+          {topPlans.map((p) => (
+            <tr>
+              <td><a href={`/brands/${p.brandSlug}/`}><strong>{p.brandName}</strong></a></td>
+              <td>{p.name}</td>
+              <td>{p.cycleLabel}</td>
+              <td>{p.priceNote}</td>
+              <td>{p.trafficNote}</td>
+              <td>{p.pricePerGb !== null ? `¥${p.pricePerGb}/GB` : '待核验'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 12 & 13. 科学上网工具索引 + 客户端教程专栏 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-tools-clients">
+    <div class="book-two-leaf">
+      <article class="book-sheet">
+        <span class="book-kicker">第六章 · 工具与计算器</span>
+        <h2 id="ch-tools-clients" style="margin-top:0.35rem;">10个本地交互实用工具</h2>
+        <p>全部在浏览器本地计算，不上传任何订阅凭据或账号密码。</p>
+        <ul class="printed-two-col-list">
+          <li><a href="/lab-tools/#traffic-estimator">月度流量估算器</a></li>
+          <li><a href="/lab-tools/#plan-comparator">机场套餐对比器</a></li>
+          <li><a href="/lab-tools/#cost-per-gb">每GB流量成本计算器</a></li>
+          <li><a href="/lab-tools/#cycle-compare">月付年付成本比较器</a></li>
+          <li><a href="/lab-tools/#line-compare">网络线路知识比较器</a></li>
+          <li><a href="/lab-tools/#client-compat">客户端兼容性查询器</a></li>
+          <li><a href="/lab-tools/#brand-filter">机场品牌条件筛选器</a></li>
+          <li><a href="/lab-tools/#buy-checklist">订阅购买需求清单</a></li>
+          <li><a href="/lab-tools/#troubleshooter">网络故障诊断助手</a></li>
+          <li><a href="/lab-tools/#real-cost">实际使用成本计算器</a></li>
+        </ul>
+      </article>
+      <article class="book-sheet">
+        <span class="book-kicker">第九章 · 客户端专栏</span>
+        <h2 style="margin-top:0.35rem;">全平台正版客户端指南</h2>
+        <p>仅从 GitHub Releases 或非中国大陆区 App Store 获取软件，严防仿冒安装包。</p>
+        <ul class="printed-client-list">
+          <li><strong>Windows / macOS：</strong>Clash Verge Rev（Mihomo 内核）、v2rayN</li>
+          <li><strong>iOS / iPadOS：</strong>Shadowrocket（小火箭）、Sing-box (SFI)</li>
+          <li><strong>Android：</strong>FlClash、Clash Meta for Android、v2rayNG</li>
+        </ul>
+        <div class="leaf-btn-row">
+          <a href="/clients/" class="btn btn-primary">进入第九章：客户端大全</a>
+          <a href="/tools/" class="btn btn-porcelain">第六章：工具选型</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 14. 深度原创文章目录 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-articles">
+    <div class="chapter-header-line">
+      <div>
+        <span class="book-kicker">深度专栏 · 原创文章目录</span>
+        <h2 id="ch-articles">核心支柱文章与技术教程（{allArticles.length} 篇）</h2>
+      </div>
+      <a href="/articles/" class="chapter-more-link">进入百科阅读器 →</a>
+    </div>
+    <div class="book-sheet">
+      <ul class="article-folio-list">
+        {allArticles.map((post, i) => (
+          <li>
+            <span class="af-num">第 {i + 1} 篇</span>
+            <div class="af-main">
+              <h3><a href={`/articles/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.description}</p>
+            </div>
+            <span class="af-date">{post.data.updatedAt}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 15 & 16. 科学上网 FAQ + 全书术语索引 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-faq-wiki">
+    <div class="book-two-leaf">
+      <div class="book-sheet">
+        <div class="chapter-header-line" style="margin-bottom:0.85rem;">
+          <div>
+            <span class="book-kicker">第十二章 · 常见问答</span>
+            <h2 id="ch-faq-wiki">精选 FAQ（共 {FAQS.length} 问）</h2>
+          </div>
+          <a href="/faq/">全部 →</a>
+        </div>
+        <div class="faq-folio-stack">
+          {topFaqs.map((f) => (
+            <details class="faq-folio-item">
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="book-sheet">
+        <div class="chapter-header-line" style="margin-bottom:0.85rem;">
+          <div>
+            <span class="book-kicker">第十章 · 术语索引</span>
+            <h2>网络百科词条（共 {WIKI_ENTRIES.length} 条）</h2>
+          </div>
+          <a href="/wiki/">全部 →</a>
+        </div>
+        <div class="wiki-glossary-cloud">
+          {WIKI_ENTRIES.slice(0, 24).map((w) => (
+            <a href={`/wiki/${w.slug}/`} class="glossary-term">{w.title}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. 内容修订及更新记录 -->
+  <section class="book-chapter-band container" aria-labelledby="ch-revisions">
+    <div class="book-sheet">
+      <div class="chapter-header-line" style="margin-bottom:1rem;">
+        <div>
+          <span class="book-kicker">附录 · 勘误与修订</span>
+          <h2 id="ch-revisions">数据来源、审核机制及修订记录</h2>
+        </div>
+        <a href="/updates/" class="chapter-more-link">查看完整更新日志 →</a>
+      </div>
+      <p style="margin-bottom:1rem;">{SITE.editorialPolicy}</p>
+      <ul class="revision-log-list">
+        {UPDATE_LOGS.map((log) => (
+          <li>
+            <span class="rev-date">{log.date}</span>
+            <a href={log.relatedUrl}><strong>{log.title}</strong></a>
+            <span> — {log.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .book-chapter-band {
+    padding-block: 1.75rem;
+  }
+
+  .chapter-header-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.65rem 1rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--book-gold);
+  }
+
+  .chapter-header-line h2 {
+    margin: 0.2rem 0 0;
+  }
+
+  .chapter-more-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--book-crimson);
+  }
+
+  .reading-steps-strip {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .reading-steps-strip li {
+    background-color: var(--book-page);
+    border: 1px solid var(--book-rule);
+    border-top: 3px solid var(--book-gold);
+    padding: 1.1rem 1.2rem;
+  }
+
+  .step-roman {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--book-crimson);
+    font-size: 0.95rem;
+  }
+
+  .reading-steps-strip h3 {
+    margin: 0.25rem 0 0.4rem;
+  }
+
+  .reading-steps-strip p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--book-ink-muted);
+  }
+
+  .book-two-leaf {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 860px) {
+    .book-two-leaf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .leaf-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  /* 边缘节点专刊 */
+  .edgenode-monograph {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--book-cover);
+    color: #f5f1e8;
+    border: 2px solid var(--book-gold);
+    border-radius: var(--radius-book);
+    box-shadow: var(--shadow-cover);
+    overflow: hidden;
+  }
+
+  @media (min-width: 900px) {
+    .edgenode-monograph {
+      grid-template-columns: 1.25fr 0.9fr;
+    }
+  }
+
+  .edgenode-plate {
+    padding: clamp(1.35rem, 3vw, 2.2rem);
+  }
+
+  .edgenode-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    margin-block: 0.85rem;
+  }
+
+  .edgenode-title-row h2 {
+    color: #fffcf5;
+    margin: 0 0 0.2rem;
+  }
+
+  .edgenode-sub {
+    margin: 0;
+    color: #e4cf9c;
+    font-size: 0.9rem;
+  }
+
+  .edgenode-plate p {
+    color: #e8e2d5;
+  }
+
+  .edgenode-caution {
+    font-size: 0.86rem;
+    border-left: 3px solid var(--book-gold);
+    padding-left: 0.85rem;
+  }
+
+  .edgenode-spec-folio {
+    background-color: var(--book-cover-deep);
+    padding: clamp(1.35rem, 3vw, 2.2rem);
+    border-top: 1px solid rgba(173, 139, 82, 0.35);
+  }
+
+  @media (min-width: 900px) {
+    .edgenode-spec-folio {
+      border-top: none;
+      border-left: 1px solid rgba(173, 139, 82, 0.35);
+    }
+  }
+
+  .edgenode-spec-folio h3 {
+    color: #e4cf9c;
+    margin-bottom: 1rem;
+  }
+
+  .spec-dl {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .spec-dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .spec-dl dt {
+    color: #cbd5e1;
+  }
+
+  .spec-dl dd {
+    margin: 0;
+    font-weight: 600;
+    color: #fffcf5;
+  }
+
+  /* 纵向细线目录 */
+  .folio-brand-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  @media (min-width: 860px) {
+    .folio-brand-row {
+      grid-template-columns: 220px minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  .folio-brand-row:last-child {
+    border-bottom: none;
+  }
+
+  .fbr-left {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .fbr-left h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .fbr-tag {
+    font-size: 0.76rem;
+    color: var(--book-ink-faint);
+  }
+
+  .fbr-mid {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--book-ink-muted);
+  }
+
+  .fbr-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* 分类索引目录 */
+  .index-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.85rem 1.5rem;
+  }
+
+  .dir-entry {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--book-rule);
+    color: var(--book-ink);
+  }
+
+  .dir-entry strong {
+    color: var(--book-cover);
+    font-family: var(--font-serif);
+  }
+
+  .dir-entry:hover strong {
+    color: var(--book-crimson);
+  }
+
+  .dir-entry span {
+    font-size: 0.84rem;
+    color: var(--book-ink-muted);
+  }
+
+  /* 12家图鉴 */
+  .atlas-index-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.65rem 1.25rem;
+  }
+
+  .atlas-index-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--book-rule-strong);
+    color: var(--book-ink);
+  }
+
+  .atlas-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--book-crimson);
+    font-weight: 700;
+  }
+
+  .atlas-meta {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: var(--book-ink-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+
+  .printed-two-col-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.4rem 1rem;
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+  }
+
+  .printed-client-list {
+    padding-left: 1.2rem;
+  }
+
+  /* 深度文章目录 */
+  .article-folio-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .article-folio-list li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  @media (min-width: 768px) {
+    .article-folio-list li {
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
+  }
+
+  .article-folio-list li:last-child {
+    border-bottom: none;
+  }
+
+  .af-num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--book-crimson);
+    font-size: 0.88rem;
+  }
+
+  .af-main h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .af-main p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--book-ink-muted);
+  }
+
+  .af-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--book-ink-faint);
+  }
+
+  /* FAQ 与术语 */
+  .faq-folio-stack {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .faq-folio-item {
+    border-bottom: 1px solid var(--book-rule);
+    padding-bottom: 0.6rem;
+  }
+
+  .faq-folio-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--book-ink);
+  }
+
+  .faq-folio-item p {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    color: var(--book-ink-muted);
+  }
+
+  .wiki-glossary-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .glossary-term {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--book-rule);
+    background-color: var(--book-paper);
+    color: var(--book-ink);
+    font-size: 0.84rem;
+  }
+
+  .glossary-term:hover {
+    border-color: var(--book-crimson);
+    color: var(--book-crimson);
+  }
+
+  .revision-log-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .rev-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--book-crimson);
+    margin-right: 0.5rem;
+  }
+</style>

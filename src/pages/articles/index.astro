@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99)
+);
+---
+
+<SidebarLayout
+  title={`深度原创文章与教程中心｜${SITE.titleSuffix}`}
+  description="科学上网深度原创支柱文章、线路技术百科、客户端配置与安全隐私指南。"
+  breadcrumbs={[{ label: '深度文章' }]}
+>
+  <div class="articles-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">共 {articles.length} 篇已审核原创长文</span>
+      <h1>深度原创文章与教程中心</h1>
+      <p>
+        所有上线文章均经过独立撰写与事实核验，聚焦真实信息价值与可执行操作步骤，拒绝批量拼接水文。
+      </p>
+    </header>
+
+    <div class="articles-stack">
+      {articles.map((post) => (
+        <article class="lab-card">
+          <div class="art-meta">
+            <span class="badge badge-neutral">{post.data.category}</span>
+            {post.data.isPillar && <span class="badge badge-amber">核心支柱长文</span>}
+            <span>更新：{post.data.updatedAt}</span>
+          </div>
+          <h2><a href={`/articles/${post.id}/`}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          <a href={`/articles/${post.id}/`} class="btn btn-porcelain">阅读全文 →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</SidebarLayout>
+
+<style>
+  .articles-hub {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .articles-stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .art-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--lab-ink-500);
+    margin-bottom: 0.5rem;
+  }
+</style>

@@ -1,0 +1,105 @@
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--book-ink);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  margin-bottom: 0.85rem;
+}
+
+h2 {
+  font-size: clamp(1.32rem, 2vw, 1.75rem);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.05rem;
+  color: var(--book-ink);
+}
+
+/* 电子百科阅读器长文排版 */
+.prose {
+  font-size: clamp(1.02rem, 1.15vw, 1.125rem); /* ~18px */
+  line-height: 1.88;
+  color: var(--book-ink);
+  max-width: var(--book-reader-max);
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--book-gold);
+}
+
+.prose h3 {
+  margin-top: 1.85rem;
+  margin-bottom: 0.65rem;
+  color: var(--book-cover);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose blockquote {
+  margin: 1.6rem 0;
+  padding: 1rem 1.35rem;
+  border-left: 3px solid var(--book-crimson);
+  background-color: var(--book-paper);
+  font-family: var(--font-serif);
+  color: var(--book-ink);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--book-paper-alt);
+  color: var(--book-ink);
+  padding: 0.12rem 0.38rem;
+  border-radius: 3px;
+  border: 1px solid var(--book-rule);
+}
+
+.prose pre {
+  background-color: var(--book-cover);
+  color: #f8f6f0;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-book);
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--book-gold);
+}
+
+.prose pre code {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+}
+
+.book-kicker {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--book-crimson);
+  text-transform: uppercase;
+}

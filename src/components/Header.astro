@@ -1,0 +1,278 @@
+---
+import { BOOK_CHAPTERS } from '@/data/chapters';
+
+const currentPath = Astro.url.pathname;
+const quickLinks = [
+  { label: '首页', href: '/' },
+  { label: '入门指南', href: '/guide/' },
+  { label: '机场推荐', href: '/airport/' },
+  { label: '梯子推荐', href: '/ladder/' },
+  { label: '推荐榜单', href: '/ranking/' },
+  { label: '品牌档案', href: '/brands/' },
+  { label: '客户端', href: '/clients/' },
+  { label: '网络百科', href: '/wiki/' },
+  { label: '实用工具', href: '/lab-tools/' },
+];
+---
+
+<header class="book-header">
+  <div class="book-binding-ribbon" aria-hidden="true"></div>
+  <div class="container book-header-inner">
+    <a href="/" class="book-mast" aria-label="科学上网首页">
+      <span class="book-crest" aria-hidden="true">网</span>
+      <span class="book-mast-text">
+        <strong>科学上网</strong>
+        <small>kexueshangwang.vip · 2026–2027版</small>
+      </span>
+    </a>
+
+    <nav class="book-quick-nav" aria-label="主要章节导航">
+      {quickLinks.map((item) => {
+        const active = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+        return (
+          <a href={item.href} class:list={['book-nav-item', { active }]} aria-current={active ? 'page' : undefined}>
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="book-header-tools">
+      <button
+        type="button"
+        id="bookTocToggle"
+        class="book-tool-btn"
+        aria-expanded="false"
+        aria-controls="bookTocDrawer"
+      >
+        内容目录
+      </button>
+      <a href="/search/" class="book-tool-btn book-search-link" aria-label="站内检索">
+        检索
+      </a>
+    </div>
+  </div>
+
+  <!-- 十二章内容目录抽屉 -->
+  <div id="bookTocDrawer" class="book-toc-drawer" hidden>
+    <div class="container book-toc-drawer-inner">
+      <div class="drawer-head">
+        <span class="drawer-title">科学上网 · 十二章内容目录</span>
+        <button type="button" id="bookTocClose" class="book-tool-btn" aria-label="关闭目录">收起目录 ✕</button>
+      </div>
+      <div class="drawer-chapters-grid">
+        {BOOK_CHAPTERS.map((ch) => (
+          <div class="drawer-chapter-item">
+            <a href={ch.href} class="drawer-ch-title">
+              <span class="drawer-ch-num">{ch.num}</span>
+              <strong>{ch.title}</strong>
+            </a>
+            <ul class="drawer-sub-list">
+              {ch.subChapters.map((sub) => (
+                <li><a href={sub.href}>{sub.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .book-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--book-page);
+    border-bottom: 1px solid var(--book-rule);
+    box-shadow: 0 2px 10px rgba(32, 48, 71, 0.06);
+  }
+
+  .book-binding-ribbon {
+    height: 4px;
+    background: linear-gradient(90deg, var(--book-cover) 0%, var(--book-cover) 75%, var(--book-gold) 75%, var(--book-crimson) 100%);
+  }
+
+  .book-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 62px;
+  }
+
+  .book-mast {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--book-ink);
+    flex-shrink: 0;
+  }
+
+  .book-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 3px;
+    background-color: var(--book-cover);
+    color: #fffcf5;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid var(--book-gold);
+  }
+
+  .book-mast-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .book-mast-text strong {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    color: var(--book-cover);
+  }
+
+  .book-mast-text small {
+    font-size: 0.72rem;
+    color: var(--book-ink-faint);
+  }
+
+  .book-quick-nav {
+    display: none;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .book-nav-item {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.88rem;
+    color: var(--book-ink);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .book-nav-item:hover,
+  .book-nav-item.active {
+    color: var(--book-crimson);
+    border-bottom-color: var(--book-crimson);
+    font-weight: 600;
+  }
+
+  .book-header-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .book-tool-btn {
+    padding: 0.38rem 0.78rem;
+    border-radius: 3px;
+    border: 1px solid var(--book-rule-strong);
+    background-color: var(--book-paper);
+    color: var(--book-cover);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .book-tool-btn:hover {
+    border-color: var(--book-crimson);
+    color: var(--book-crimson);
+  }
+
+  .book-search-link {
+    background-color: var(--book-cover);
+    color: #fffcf5;
+    border-color: var(--book-cover);
+  }
+
+  .book-search-link:hover {
+    background-color: var(--book-cover-deep);
+    color: #fffcf5;
+  }
+
+  /* 全书目录抽屉 */
+  .book-toc-drawer {
+    background-color: var(--book-paper);
+    border-top: 1px solid var(--book-gold);
+    border-bottom: 2px solid var(--book-cover);
+    max-height: 76vh;
+    overflow-y: auto;
+  }
+
+  .book-toc-drawer-inner {
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  .drawer-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--book-cover);
+  }
+
+  .drawer-chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem 1.5rem;
+  }
+
+  .drawer-chapter-item {
+    border-bottom: 1px solid var(--book-rule);
+    padding-bottom: 0.75rem;
+  }
+
+  .drawer-ch-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--book-ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .drawer-ch-num {
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    color: var(--book-crimson);
+    font-weight: 700;
+  }
+
+  .drawer-sub-list {
+    list-style: none;
+    padding: 0 0 0 0.75rem;
+    margin: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .drawer-sub-list a {
+    font-size: 0.83rem;
+    color: var(--book-ink-muted);
+  }
+
+  .drawer-sub-list a:hover {
+    color: var(--book-crimson);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 1120px) {
+    .book-quick-nav {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+keyword,target_url,search_intent,route_exists
+科学上网,/,品牌首页与全站导航中枢,true
+机场推荐,/airport/,机场选购方法与12家收录总览,true
+梯子推荐,/ladder/,梯子/VPN/机场差异与梯子选购,true
+科学上网推荐榜,/ranking/,多维度榜单索引与分类筛选,true
+如何科学上网,/guide/,五阶段分步入门教学中心,true
+科学上网工具,/tools/,代理软件、协议与官方工具选型,true
+2027科学上网,/2027/,面向2027年的选购策略与前瞻指南,true
+2026科学上网,/2026/,2026年度技术与市场回顾,true
+2027机场推荐,/airport/2027/,2027年度机场选购重点专题,true
+2026机场推荐,/airport/2026/,2026年度机场套餐与格局汇总,true
+稳定机场推荐,/recommend/stable/,抗晚高峰与专线稳定性专题,true
+便宜机场推荐,/recommend/cheap/,低门槛月付/年付入门专题,true
+性价比机场,/recommend/value/,每GB成本与综合可用性平衡专题,true
+高速机场推荐,/recommend/high-speed/,高带宽与大吞吐传输专题,true
+AI机场选购,/recommend/ai/,ChatGPT/Claude/Gemini 节点解锁专题,true
+品牌大全,/brands/,12家收录机场独立档案库,true
+客户端大全,/clients/,Windows/macOS/iOS/Android 客户端中心,true
+机场与套餐对比,/compare/,结构化套餐数据库与横向对比,true
+网络科学百科,/wiki/,80个独立网络技术百科词条,true
+科学上网常见问题,/faq/,去重FAQ问答知识库,true

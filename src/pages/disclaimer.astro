@@ -1,0 +1,20 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`免责声明｜${SITE.titleSuffix}`}
+  description="科学上网（kexueshangwang.vip）免责声明与商业推广披露。"
+  breadcrumbs={[{ label: '免责声明' }]}
+>
+  <article class="lab-card-elevated prose" style="max-width:100%;">
+    <h1>免责声明</h1>
+    <p>最后更新日期：{SITE.verifiedDate}</p>
+    <ul>
+      <li><strong>商业关系披露</strong>：本站部分品牌注册入口包含商业推广参数并已规范标注 <code>rel="sponsored"</code>，相关收益用于维持站点研究与服务器维护，但所有价格与参数均独立核验并如实标明“待核验”状态。</li>
+      <li><strong>第三方服务变动风险</strong>：第三方机场服务的价格、流量、可用率与退款政策可能随时调整，下单前请务必以各服务商官网实时条款为准，并建议优先使用月付小额试错。</li>
+      <li><strong>合规使用提示</strong>：请勿将任何网络技术或代理工具用于违法违规用途或违反目标网站服务条款的滥用行为。</li>
+    </ul>
+  </article>
+</SidebarLayout>

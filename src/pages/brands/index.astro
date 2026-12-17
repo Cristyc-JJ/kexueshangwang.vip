@@ -1,0 +1,173 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import BrandLogoBadge from '@/components/BrandLogoBadge.astro';
+import { BRANDS } from '@/data/brands';
+import { SITE } from '@/data/site';
+
+const featured = BRANDS.find((b) => b.tier === 'featured')!;
+const others = BRANDS.filter((b) => b.tier !== 'featured');
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '12家科学上网机场品牌档案大全',
+  url: `${SITE.domain}/brands/`,
+};
+---
+
+<SidebarLayout
+  title={`品牌大全（12家机场档案与核验清单）｜${SITE.titleSuffix}`}
+  description="完整收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速12家机场品牌档案、套餐与官方注册入口。"
+  breadcrumbs={[{ label: '品牌评测' }]}
+  jsonLd={collectionLd}
+>
+  <div class="brands-monograph">
+    <header class="book-sheet" style="border-top:3px solid var(--book-cover);">
+      <span class="book-kicker">第七章 · 品牌档案大全 · 核验日期 {SITE.verifiedDate}</span>
+      <h1>12家收录机场品牌档案目录</h1>
+      <p>
+        本站仅收录以下 12 家机场品牌。边缘节点为全站重点推荐机场，其余 11 家为平等收录档案。全部品牌均已接入本地化官方 Logo，未核实的技术/条款字段明确标为“待核验”。
+      </p>
+    </header>
+
+    <!-- 唯一重点推荐专刊 -->
+    <section class="featured-monograph-box">
+      <div class="fm-left">
+        <BrandLogoBadge name={featured.name} monogram={featured.monogram} accentColor={featured.accentColor} logoUrl={featured.logoUrl} size="lg" />
+        <div>
+          <span class="badge badge-amber">唯一重点推荐 · 第1展示位</span>
+          <h2><a href={`/brands/${featured.slug}/`} style="color:#fffcf5;">{featured.name}</a></h2>
+          <p class="fm-tag">{featured.tagline}</p>
+          <p class="fm-sum">{featured.summary}</p>
+        </div>
+      </div>
+      <div class="fm-btns">
+        <a href={`/brands/${featured.slug}/`} class="btn btn-porcelain">阅读品牌档案</a>
+        <a href={featured.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-crimson">官方注册入口 ↗</a>
+      </div>
+    </section>
+
+    <!-- 11家品牌专刊细线目录 -->
+    <section class="book-sheet">
+      <h2 style="padding-bottom:0.65rem;border-bottom:2px solid var(--book-cover);margin-bottom:0.5rem;">
+        11家收录品牌档案列表（按收录编号排列）
+      </h2>
+      {others.map((b, idx) => (
+        <article class="brand-folio-entry">
+          <div class="bfe-left">
+            <span class="bfe-num">{String(idx + 2).padStart(2, '0')}</span>
+            <BrandLogoBadge name={b.name} monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} size="sm" />
+            <div>
+              <h3><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+              <span class="bfe-line">{b.lineType}</span>
+            </div>
+          </div>
+          <p class="bfe-mid">{b.summary}</p>
+          <div class="bfe-right">
+            <a href={`/brands/${b.slug}/`} class="btn btn-porcelain">完整档案</a>
+            <a href={b.registerUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn btn-amber">官网入口 ↗</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</SidebarLayout>
+
+<style>
+  .brands-monograph {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .featured-monograph-box {
+    background-color: var(--book-cover);
+    color: #f5f1e8;
+    border: 2px solid var(--book-gold);
+    border-radius: var(--radius-book);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .fm-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .fm-left h2 {
+    margin: 0.35rem 0 0.2rem;
+  }
+
+  .fm-tag {
+    color: #e4cf9c;
+    font-size: 0.88rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .fm-sum {
+    color: #e8e2d5;
+    margin: 0;
+  }
+
+  .fm-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .brand-folio-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--book-rule);
+  }
+
+  @media (min-width: 860px) {
+    .brand-folio-entry {
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  .brand-folio-entry:last-child {
+    border-bottom: none;
+  }
+
+  .bfe-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .bfe-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--book-crimson);
+  }
+
+  .bfe-left h3 {
+    margin: 0;
+    font-size: 1.04rem;
+  }
+
+  .bfe-line {
+    font-size: 0.78rem;
+    color: var(--book-ink-faint);
+  }
+
+  .bfe-mid {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--book-ink-muted);
+  }
+
+  .bfe-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

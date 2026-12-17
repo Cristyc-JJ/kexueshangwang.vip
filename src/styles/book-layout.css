@@ -1,0 +1,110 @@
+.container {
+  width: 100%;
+  max-width: var(--book-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+/* 书籍纸张页面容器 */
+.book-sheet {
+  background-color: var(--book-page);
+  border: 1px solid var(--book-rule);
+  border-radius: var(--radius-book);
+  box-shadow: var(--shadow-page);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+
+.book-sheet-inset {
+  background-color: var(--book-paper);
+  border: 1px solid var(--book-rule);
+  border-radius: var(--radius-book);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+/* 兼容内页类名映射为书籍纸页，避免任何旧 SaaS 卡片外观 */
+.lab-card,
+.lab-card-elevated {
+  background-color: var(--book-page);
+  border: 1px solid var(--book-rule);
+  border-radius: var(--radius-book);
+  box-shadow: var(--shadow-subtle);
+  padding: 1.4rem 1.5rem;
+  min-width: 0;
+}
+
+.lab-card-elevated {
+  box-shadow: var(--shadow-page);
+  border-top: 3px solid var(--book-cover);
+}
+
+/* 书籍分栏阅读框架 */
+.book-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-block: 1.75rem 3.5rem;
+}
+
+.book-main-col {
+  min-width: 0;
+}
+
+.book-sidebar-col {
+  order: 2;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .book-shell {
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .book-sidebar-col {
+    order: 1;
+  }
+  .book-main-col {
+    order: 2;
+  }
+}
+
+/* 文章三栏电子百科阅读器 */
+.reader-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding-block: 1.75rem 3.5rem;
+}
+
+.reader-left-col,
+.reader-right-col {
+  min-width: 0;
+}
+
+.reader-center-col {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .reader-shell {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .reader-right-col {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  .reader-shell {
+    grid-template-columns: 250px minmax(0, 1fr) 230px;
+    gap: 2rem;
+  }
+  .reader-right-col {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,22 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`关于我们与编辑审核标准｜${SITE.titleSuffix}`}
+  description="了解科学上网（kexueshangwang.vip）的建站目标、编辑审核机制、商业关系披露原则与竞品差异化定位。"
+  breadcrumbs={[{ label: '关于我们' }]}
+>
+  <article class="lab-card-elevated prose" style="max-width:100%;">
+    <span class="badge badge-indigo">编辑原则与透明度</span>
+    <h1>关于「科学上网」与内容审核标准</h1>
+    <p><strong>科学上网（kexueshangwang.vip）</strong>是一个致力于网络科学科普、代理协议解析、客户端实操教程与透明化机场品牌档案建设的中文独立平台。</p>
+    <h2>核心编辑原则</h2>
+    <ul>
+      <li><strong>商业关系透明披露</strong>：本站仅设置<strong>边缘节点</strong>为唯一编辑主推品牌，所有含推广返佣参数的链接均严格标注 <code>rel="sponsored noopener noreferrer"</code>，绝不将商业推荐伪装为无利益关联的“绝对客观跑分”。</li>
+      <li><strong>严禁编造数据</strong>：我们不虚构 2027 年未发生的测试记录，不伪造综合评分与用户好评；未取得可靠一手数据的品牌字段明确标注“待核验”。</li>
+      <li><strong>Logo 版权合规</strong>：对于暂未取得官方授权矢量素材的品牌，统一采用“品牌文字徽标”展示并注明状态，不拿任意生成图片冒充官方 Logo。</li>
+    </ul>
+  </article>
+</SidebarLayout>

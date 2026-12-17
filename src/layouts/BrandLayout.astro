@@ -1,0 +1,287 @@
+---
+import SidebarLayout from './SidebarLayout.astro';
+import BrandLogoBadge from '@/components/BrandLogoBadge.astro';
+import { type BrandProfile } from '@/data/brands';
+import { BRAND_DEEP_ANALYSIS } from '@/data/brand-analysis';
+import { SITE } from '@/data/site';
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+
+const cycleGroups = [
+  { key: 'monthly', label: '月付及常规周期套餐' },
+  { key: 'annual', label: '年付长周期套餐' },
+  { key: 'onetime', label: '一次性不限时流量包' },
+  { key: 'other', label: '其他周期套餐' },
+] as const;
+
+const faqLd = brand.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: brand.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+---
+
+<SidebarLayout
+  title={`${brand.name}评测与套餐档案｜${SITE.titleSuffix}`}
+  description={`${brand.name}品牌资料档案：${brand.tagline}。包含套餐价格、流量额度、线路类型、客户端支持、适用人群与官方注册入口。`}
+  breadcrumbs={[{ label: '品牌评测', href: '/brands/' }, { label: brand.name }]}
+  jsonLd={faqLd}
+>
+  <article class="lab-card-elevated brand-profile-doc">
+    <header class="brand-hero-head">
+      <div class="brand-id-row">
+        <BrandLogoBadge name={brand.name} monogram={brand.monogram} accentColor={brand.accentColor} logoUrl={brand.logoUrl} size="lg" />
+        <div>
+          <div class="brand-badges">
+            {brand.tier === 'featured' ? (
+              <span class="badge badge-amber">唯一编辑主推</span>
+            ) : (
+              <span class="badge badge-neutral">普通收录品牌</span>
+            )}
+            <span class="badge badge-indigo">核验日期：{brand.verifiedDate}</span>
+          </div>
+          <h1>{brand.name}：品牌档案与套餐核验</h1>
+          <p class="brand-tagline">{brand.tagline}</p>
+        </div>
+      </div>
+
+      <div class="brand-cta-box">
+        <a
+          href={brand.registerUrl}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="btn btn-primary"
+        >
+          前往 {brand.name} 官方注册入口 ↗
+        </a>
+        <span class="sponsored-note">商业推广链接（rel="sponsored"）· 请先月付小额试错</span>
+      </div>
+    </header>
+
+    <section class="brand-section">
+      <h2>品牌定位与核心参数</h2>
+      <p>{brand.summary}</p>
+      <div class="table-wrap">
+        <table class="lab-table">
+          <tbody>
+            <tr><th>产品定位</th><td>{brand.positioning}</td></tr>
+            <tr><th>线路类型</th><td>{brand.lineType}</td></tr>
+            <tr><th>节点地区</th><td>{brand.regions.join('、')}</td></tr>
+            <tr><th>协议支持</th><td>{brand.protocols.join('、')}</td></tr>
+            <tr><th>客户端支持</th><td>{brand.clients.join('、')}</td></tr>
+            <tr><th>设备限制</th><td>{brand.deviceLimitSummary}</td></tr>
+            <tr><th>优惠信息</th><td>{brand.discountInfo}</td></tr>
+            <tr><th>AI 服务解锁</th><td>{brand.aiUnlockNote}</td></tr>
+            <tr><th>流媒体解锁</th><td>{brand.streamingNote}</td></tr>
+            <tr><th>售后及退款政策</th><td>{brand.refundPolicy}</td></tr>
+            <tr><th>数据来源</th><td>{brand.dataSources.join('；')}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="brand-section">
+      <h2>结构化套餐数据库</h2>
+      {cycleGroups.map((group) => {
+        const items = brand.plans.filter((p) => p.cycle === group.key);
+        if (items.length === 0) return null;
+        return (
+          <div class="plan-cycle-block">
+            <h3>{group.label}</h3>
+            <div class="table-wrap">
+              <table class="lab-table">
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>周期</th>
+                    <th>参考价格</th>
+                    <th>流量额度</th>
+                    <th>流量重置</th>
+                    <th>倍率</th>
+                    <th>设备限制</th>
+                    <th>数据口径</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((plan) => (
+                    <tr>
+                      <td><strong>{plan.name}</strong></td>
+                      <td>{plan.cycleLabel}</td>
+                      <td>{plan.priceNote}</td>
+                      <td>{plan.trafficNote}</td>
+                      <td>{plan.resetPolicy}</td>
+                      <td>{plan.multiplier}</td>
+                      <td>{plan.deviceLimit}</td>
+                      <td><span class="badge badge-neutral">{plan.sourceType}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+
+    <section class="brand-section two-col-cards">
+      <div class="lab-card">
+        <h3>使用优势</h3>
+        <ul>
+          {brand.advantages.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="lab-card">
+        <h3>使用限制与注意事项</h3>
+        <ul>
+          {brand.limitations.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="brand-section">
+      <h2>适用人群建议</h2>
+      <ul>
+        {brand.audience.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    {BRAND_DEEP_ANALYSIS[brand.slug] && (
+      <section class="brand-section prose" set:html={BRAND_DEEP_ANALYSIS[brand.slug]} />
+    )}
+
+    {brand.faqs.length > 0 && (
+      <section class="brand-section">
+        <h2>{brand.name} 常见问题</h2>
+        <div class="faq-list">
+          {brand.faqs.map((faq) => (
+            <details class="faq-item" open>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="brand-section">
+      <h2>相关教程与对比</h2>
+      <div class="related-links-row">
+        <a href="/compare/" class="btn btn-porcelain">12家套餐横向对比</a>
+        <a href="/clients/" class="btn btn-porcelain">全平台客户端教程</a>
+        <a href="/lab-tools/" class="btn btn-porcelain">每GB成本计算器</a>
+      </div>
+    </section>
+  </article>
+</SidebarLayout>
+
+<style>
+  .brand-profile-doc {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .brand-hero-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--lab-titanium-100);
+  }
+
+  .brand-id-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .brand-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .brand-tagline {
+    color: var(--lab-ink-600);
+    margin: 0;
+  }
+
+  .brand-cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .sponsored-note {
+    font-size: 0.82rem;
+    color: var(--lab-ink-500);
+  }
+
+  .logo-notice {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--lab-ink-500);
+    background-color: var(--lab-porcelain);
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .brand-section {
+    margin-top: 2rem;
+  }
+
+  .plan-cycle-block {
+    margin-top: 1.25rem;
+  }
+
+  .two-col-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .two-col-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--lab-titanium-100);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    background: var(--lab-porcelain);
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--lab-ink-900);
+  }
+
+  .faq-item p {
+    margin: 0.65rem 0 0;
+    font-size: 0.94rem;
+  }
+
+  .related-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

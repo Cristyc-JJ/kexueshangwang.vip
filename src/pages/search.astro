@@ -1,0 +1,40 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`站内搜索（Pagefind 全文检索）｜${SITE.titleSuffix}`}
+  description="使用 Pagefind 静态全文检索快速查找科学上网指南、12家机场品牌档案、80个百科词条与常见问题。"
+  breadcrumbs={[{ label: '站内搜索' }]}
+>
+  <div class="lab-card-elevated">
+    <span class="badge badge-indigo">Pagefind 静态全文检索</span>
+    <h1>站内搜索</h1>
+    <p>输入关键词（如“边缘节点”“IEPL”“小火箭”“DNS泄漏”“年付”）即可毫秒级检索全站内容。</p>
+    <div id="search" class="pagefind-wrap"></div>
+  </div>
+</SidebarLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        translations: {
+          placeholder: '搜索机场品牌、百科词条、教程或FAQ...',
+          zero_results: '未找到与“[SEARCH_TERM]”相关的结果，请尝试更换关键词。',
+        },
+      });
+    }
+  });
+</script>
+
+<style>
+  .pagefind-wrap {
+    margin-top: 1.25rem;
+  }
+</style>

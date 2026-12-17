@@ -1,0 +1,113 @@
+url,category,title,source_file,source_cjk,rendered_cjk,meets_10k
+/articles/client-selection-guide/,深度文章,科学上网客户端选购与使用：Windows、macOS、iOS 与 Android 实操规范,src/content/articles/client-selection-guide.md,688,795,false
+/articles/complete-beginner-guide/,深度文章,科学上网完整入门指南：从网络代理原理到首次安全配置,src/content/articles/complete-beginner-guide.md,5473,5580,false
+/articles/line-technology-guide/,深度文章,科学上网线路技术大全：IEPL、IPLC、BGP 与 CN2 GIA 深度解析,src/content/articles/line-technology-guide.md,928,1035,false
+/articles/security-privacy-guide/,深度文章,科学上网安全与隐私指南：HTTPS 加密边界、防仿冒与合规评估,src/content/articles/security-privacy-guide.md,705,812,false
+/articles/tools-encyclopedia/,深度文章,科学上网工具完整百科：协议栈、内核演进与订阅安全边界,src/content/articles/tools-encyclopedia.md,602,709,false
+/articles/troubleshooting-guide/,深度文章,网络代理故障排查大全：超时、订阅失败、DNS 泄漏与终端代理修复,src/content/articles/troubleshooting-guide.md,755,862,false
+/wiki/kexueshangwang/,网络百科,科学上网,src/data/wiki.ts#kexueshangwang,213,248,false
+/wiki/network-proxy/,网络百科,网络代理（Proxy）,src/data/wiki.ts#network-proxy,183,207,false
+/wiki/vpn-vs-proxy/,网络百科,VPN 与代理的区别,src/data/wiki.ts#vpn-vs-proxy,186,236,false
+/wiki/airport-service/,网络百科,机场（节点订阅服务）,src/data/wiki.ts#airport-service,184,226,false
+/wiki/ladder-term/,网络百科,梯子（跨境工具俗称）,src/data/wiki.ts#ladder-term,167,227,false
+/wiki/node-server/,网络百科,节点（Proxy Node）,src/data/wiki.ts#node-server,173,225,false
+/wiki/client-vs-subscription/,网络百科,客户端与订阅服务的区别,src/data/wiki.ts#client-vs-subscription,183,230,false
+/wiki/subscription-link/,网络百科,订阅链接（Subscription URL）,src/data/wiki.ts#subscription-link,168,223,false
+/wiki/entry-exit-node/,网络百科,入口与落地机（Entry & Exit）,src/data/wiki.ts#entry-exit-node,187,233,false
+/wiki/native-ip/,网络百科,原生 IP 与广播 IP,src/data/wiki.ts#native-ip,175,220,false
+/wiki/residential-ip/,网络百科,住宅 IP 与机房 IP,src/data/wiki.ts#residential-ip,155,209,false
+/wiki/traffic-multiplier/,网络百科,流量倍率,src/data/wiki.ts#traffic-multiplier,151,196,false
+/wiki/traffic-reset/,网络百科,流量重置周期,src/data/wiki.ts#traffic-reset,159,222,false
+/wiki/onetime-traffic/,网络百科,一次性不限时流量包,src/data/wiki.ts#onetime-traffic,156,219,false
+/wiki/iepl/,网络百科,IEPL 专线,src/data/wiki.ts#iepl,172,225,false
+/wiki/iplc/,网络百科,IPLC 专线,src/data/wiki.ts#iplc,144,204,false
+/wiki/bgp-line/,网络百科,BGP 多线接入,src/data/wiki.ts#bgp-line,160,200,false
+/wiki/transit-relay/,网络百科,公网中转（Relay）,src/data/wiki.ts#transit-relay,156,201,false
+/wiki/direct-connection/,网络百科,直连线路（Direct）,src/data/wiki.ts#direct-connection,137,183,false
+/wiki/cn2-gia/,网络百科,CN2 GIA 精品网,src/data/wiki.ts#cn2-gia,150,195,false
+/wiki/china-unicom-9929/,网络百科,联通 AS9929（A网）,src/data/wiki.ts#china-unicom-9929,119,170,false
+/wiki/cmin2/,网络百科,移动 CMIN2,src/data/wiki.ts#cmin2,138,187,false
+/wiki/anycast/,网络百科,Anycast（任播）,src/data/wiki.ts#anycast,136,182,false
+/wiki/cdn-edge/,网络百科,CDN 边缘节点与中继,src/data/wiki.ts#cdn-edge,137,180,false
+/wiki/ipv4-vs-ipv6/,网络百科,IPv4 与 IPv6 双栈,src/data/wiki.ts#ipv4-vs-ipv6,152,194,false
+/wiki/dual-stack-happy-eyeballs/,网络百科,Happy Eyeballs（双栈竞速）,src/data/wiki.ts#dual-stack-happy-eyeballs,141,194,false
+/wiki/mtu-mss/,网络百科,MTU 与 MSS 调优,src/data/wiki.ts#mtu-mss,153,196,false
+/wiki/qos-throttling/,网络百科,运营商 QoS 限速,src/data/wiki.ts#qos-throttling,158,203,false
+/wiki/shadowsocks-protocol/,网络百科,Shadowsocks (SS) 协议,src/data/wiki.ts#shadowsocks-protocol,145,191,false
+/wiki/vless-protocol/,网络百科,VLESS 协议,src/data/wiki.ts#vless-protocol,133,182,false
+/wiki/vmess-protocol/,网络百科,VMess 协议,src/data/wiki.ts#vmess-protocol,132,183,false
+/wiki/trojan-protocol/,网络百科,Trojan 协议,src/data/wiki.ts#trojan-protocol,143,195,false
+/wiki/reality-protocol/,网络百科,REALITY 传输安全层,src/data/wiki.ts#reality-protocol,155,202,false
+/wiki/hysteria2-protocol/,网络百科,Hysteria 2 协议,src/data/wiki.ts#hysteria2-protocol,135,189,false
+/wiki/tuic-protocol/,网络百科,TUIC 协议,src/data/wiki.ts#tuic-protocol,121,175,false
+/wiki/wireguard-protocol/,网络百科,WireGuard 协议,src/data/wiki.ts#wireguard-protocol,124,175,false
+/wiki/aead-encryption/,网络百科,AEAD 认证加密,src/data/wiki.ts#aead-encryption,113,169,false
+/wiki/tls-handshake/,网络百科,TLS 1.3 握手与 ALPN,src/data/wiki.ts#tls-handshake,134,191,false
+/wiki/utls-fingerprint/,网络百科,uTLS 客户端指纹伪装,src/data/wiki.ts#utls-fingerprint,124,185,false
+/wiki/websocket-transport/,网络百科,WebSocket (WS) 传输,src/data/wiki.ts#websocket-transport,125,180,false
+/wiki/grpc-transport/,网络百科,gRPC 传输方式,src/data/wiki.ts#grpc-transport,115,169,false
+/wiki/quic-hysteria/,网络百科,QUIC 与 UDP 传输特性,src/data/wiki.ts#quic-hysteria,120,164,false
+/wiki/mihomo-kernel/,网络百科,Mihomo (Clash.Meta) 内核,src/data/wiki.ts#mihomo-kernel,116,176,false
+/wiki/singbox-kernel/,网络百科,Sing-box 通用代理内核,src/data/wiki.ts#singbox-kernel,132,181,false
+/wiki/clash-verge-rev/,网络百科,Clash Verge Rev,src/data/wiki.ts#clash-verge-rev,125,189,false
+/wiki/shadowrocket-client/,网络百科,Shadowrocket（小火箭）,src/data/wiki.ts#shadowrocket-client,125,189,false
+/wiki/v2rayn-client/,网络百科,v2rayN 客户端,src/data/wiki.ts#v2rayn-client,139,202,false
+/wiki/system-proxy/,网络百科,系统代理模式（System Proxy）,src/data/wiki.ts#system-proxy,162,218,false
+/wiki/tun-mode/,网络百科,TUN 虚拟网卡模式,src/data/wiki.ts#tun-mode,168,214,false
+/wiki/rule-routing/,网络百科,规则分流（Rule Mode）,src/data/wiki.ts#rule-routing,138,193,false
+/wiki/global-vs-direct/,网络百科,全局模式与直连模式,src/data/wiki.ts#global-vs-direct,153,203,false
+/wiki/fake-ip/,网络百科,Fake-IP 机制,src/data/wiki.ts#fake-ip,157,204,false
+/wiki/redir-host/,网络百科,Redir-Host 模式,src/data/wiki.ts#redir-host,137,183,false
+/wiki/geosite-geoip/,网络百科,GeoSite 与 GeoIP 数据库,src/data/wiki.ts#geosite-geoip,120,177,false
+/wiki/subconverter/,网络百科,订阅转换（Subconverter）,src/data/wiki.ts#subconverter,165,213,false
+/wiki/clash-config/,网络百科,策略组（Proxy Groups）,src/data/wiki.ts#clash-config,153,203,false
+/wiki/latency-ping/,网络百科,延迟（Latency / Ping）,src/data/wiki.ts#latency-ping,155,205,false
+/wiki/jitter/,网络百科,网络抖动（Jitter）,src/data/wiki.ts#jitter,129,168,false
+/wiki/packet-loss/,网络百科,丢包率（Packet Loss）,src/data/wiki.ts#packet-loss,140,184,false
+/wiki/bandwidth-vs-throughput/,网络百科,带宽与实际吞吐量,src/data/wiki.ts#bandwidth-vs-throughput,139,189,false
+/wiki/peak-hour-congestion/,网络百科,晚高峰拥堵（20:00–24:00）,src/data/wiki.ts#peak-hour-congestion,155,197,false
+/wiki/dns-protocol/,网络百科,DoH 与 DoT 加密 DNS,src/data/wiki.ts#dns-protocol,133,184,false
+/wiki/dns-leak/,网络百科,DNS 泄漏（DNS Leak）,src/data/wiki.ts#dns-leak,165,208,false
+/wiki/dns-unlock/,网络百科,DNS 流媒体解锁,src/data/wiki.ts#dns-unlock,153,202,false
+/wiki/ip-purity/,网络百科,IP 纯净度与风控,src/data/wiki.ts#ip-purity,148,203,false
+/wiki/tcp-handshake/,网络百科,TCP 握手与 TLS 建连耗时,src/data/wiki.ts#tcp-handshake,153,195,false
+/wiki/terminal-proxy/,网络百科,终端与命令行代理,src/data/wiki.ts#terminal-proxy,110,181,false
+/wiki/clock-sync/,网络百科,系统时间同步（NTP）,src/data/wiki.ts#clock-sync,163,212,false
+/wiki/official-client-source/,网络百科,官方软件来源辨识,src/data/wiki.ts#official-client-source,136,184,false
+/wiki/subscription-security/,网络百科,订阅凭据与账号安全,src/data/wiki.ts#subscription-security,151,205,false
+/wiki/privacy-logging/,网络百科,服务端日志与隐私边界,src/data/wiki.ts#privacy-logging,170,223,false
+/wiki/skip-cert-verify/,网络百科,证书校验与中间人风险,src/data/wiki.ts#skip-cert-verify,144,205,false
+/wiki/compliance-boundary/,网络百科,当地法规与服务条款合规,src/data/wiki.ts#compliance-boundary,147,200,false
+/wiki/enterprise-sdwan/,网络百科,合规企业跨境 SD-WAN,src/data/wiki.ts#enterprise-sdwan,153,204,false
+/wiki/backup-airport/,网络百科,主力 + 备用机场冗余策略,src/data/wiki.ts#backup-airport,159,218,false
+/wiki/exit-scam-risk/,网络百科,机场运营周期与跑路风险评估,src/data/wiki.ts#exit-scam-risk,141,200,false
+/wiki/ai-node-selection/,网络百科,AI 工具节点选择规范,src/data/wiki.ts#ai-node-selection,140,192,false
+/wiki/open-source-client-audit/,网络百科,闭源客户端与开源客户端权衡,src/data/wiki.ts#open-source-client-audit,174,225,false
+/wiki/soft-router-gateway/,网络百科,软路由与旁路由代理,src/data/wiki.ts#soft-router-gateway,140,191,false
+/wiki/tcp-vs-udp/,网络百科,TCP 与 UDP 转发差异,src/data/wiki.ts#tcp-vs-udp,138,189,false
+/brands/bianyuan-jiedian/,品牌档案,边缘节点,src/data/brands.ts#bianyuan-jiedian,432,1250,false
+/brands/jilianyun/,品牌档案,极连云,src/data/brands.ts#jilianyun,254,727,false
+/brands/guangnianti/,品牌档案,光年梯,src/data/brands.ts#guangnianti,243,604,false
+/brands/sujie/,品牌档案,速界,src/data/brands.ts#sujie,218,634,false
+/brands/kuaili/,品牌档案,快狸,src/data/brands.ts#kuaili,184,544,false
+/brands/kexinyun/,品牌档案,可信云,src/data/brands.ts#kexinyun,191,588,false
+/brands/yunjiexian/,品牌档案,云界线,src/data/brands.ts#yunjiexian,222,603,false
+/brands/dalaoyun/,品牌档案,大佬云,src/data/brands.ts#dalaoyun,227,639,false
+/brands/huanqiuti/,品牌档案,环球梯,src/data/brands.ts#huanqiuti,199,534,false
+/brands/shandianshu/,品牌档案,闪电鼠,src/data/brands.ts#shandianshu,187,538,false
+/brands/liulianyun/,品牌档案,榴莲云,src/data/brands.ts#liulianyun,196,553,false
+/brands/shenxing-jiasu/,品牌档案,神行加速,src/data/brands.ts#shenxing-jiasu,218,656,false
+/airport/,专题榜单,机场推荐,src/pages/airport/index.astro,304,117,false
+/airport/2026/,专题榜单,2026机场推荐,src/pages/airport/2026.astro,183,117,false
+/airport/2027/,专题榜单,2027机场推荐,src/pages/airport/2027.astro,217,117,false
+/ladder/,专题榜单,梯子推荐,src/pages/ladder/index.astro,188,117,false
+/2026/,专题榜单,2026科学上网,src/pages/2026/index.astro,241,241,false
+/2027/,专题榜单,2027科学上网,src/pages/2027/index.astro,283,283,false
+/recommend/stable/,专题榜单,稳定机场推荐,src/pages/recommend/stable.astro,89,117,false
+/recommend/cheap/,专题榜单,便宜梯子推荐,src/pages/recommend/cheap.astro,95,97,false
+/recommend/value/,专题榜单,性价比机场推荐,src/pages/recommend/value.astro,101,117,false
+/recommend/high-speed/,专题榜单,高速机场推荐,src/pages/recommend/high-speed.astro,90,117,false
+/recommend/ai/,专题榜单,AI机场选购,src/pages/recommend/ai.astro,94,117,false
+/recommend/iplc/,专题榜单,IPLC/IEPL专线榜,src/pages/recommend/iplc.astro,95,117,false
+/recommend/clash/,专题榜单,Clash机场指南,src/pages/recommend/clash.astro,121,117,false
+/recommend/shadowrocket/,专题榜单,小火箭机场指南,src/pages/recommend/shadowrocket.astro,76,117,false

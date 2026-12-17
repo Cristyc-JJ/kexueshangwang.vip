@@ -1,0 +1,140 @@
+---
+import SidebarLayout from './SidebarLayout.astro';
+import { type WikiEntry, getWikiBySlug } from '@/data/wiki';
+
+interface Props {
+  entry: WikiEntry;
+}
+
+const { entry } = Astro.props;
+const related = entry.relatedSlugs
+  .map((s) => getWikiBySlug(s))
+  .filter((x): x is WikiEntry => Boolean(x));
+---
+
+<SidebarLayout
+  title={`${entry.title}是什么？原理与常见误解｜网络科学百科`}
+  description={entry.summary}
+  breadcrumbs={[{ label: '网络百科', href: '/wiki/' }, { label: entry.title }]}
+>
+  <article class="lab-card-elevated wiki-article">
+    <header class="wiki-header">
+      <span class="badge badge-indigo">{entry.category}</span>
+      <h1>{entry.title}</h1>
+      <p class="wiki-lead">{entry.summary}</p>
+    </header>
+
+    <section class="wiki-block">
+      <h2>标准定义</h2>
+      <p>{entry.definition}</p>
+    </section>
+
+    <section class="wiki-block">
+      <h2>技术原理</h2>
+      <p>{entry.principle}</p>
+    </section>
+
+    <section class="wiki-block">
+      <h2>适用场景</h2>
+      <p>{entry.applicability}</p>
+    </section>
+
+    <section class="wiki-block wiki-warning">
+      <h2>常见误解与注意事项</h2>
+      <p>{entry.misconception}</p>
+    </section>
+
+    {entry.longBody && (
+      <section class="wiki-long-research prose" set:html={entry.longBody} />
+    )}
+
+    {related.length > 0 && (
+      <section class="wiki-related">
+        <h2>关联百科词条</h2>
+        <div class="wiki-related-grid">
+          {related.map((item) => (
+            <a href={`/wiki/${item.slug}/`} class="wiki-rel-card">
+              <strong>{item.title}</strong>
+              <span>{item.category}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="wiki-footer-nav">
+      <a href="/wiki/" class="btn btn-porcelain">返回网络科学百科（80词条）</a>
+      <a href="/guide/" class="btn btn-primary">进入五阶段学习中心</a>
+    </div>
+  </article>
+</SidebarLayout>
+
+<style>
+  .wiki-article {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .wiki-header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--lab-titanium-100);
+  }
+
+  .wiki-lead {
+    font-size: 1.05rem;
+    color: var(--lab-ink-700);
+    margin: 0;
+  }
+
+  .wiki-block {
+    margin-bottom: 1.5rem;
+  }
+
+  .wiki-warning {
+    padding: 1rem 1.25rem;
+    background-color: var(--lab-amber-soft);
+    border: 1px solid var(--lab-amber-border);
+    border-radius: var(--radius-md);
+  }
+
+  .wiki-related {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lab-titanium-100);
+  }
+
+  .wiki-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .wiki-rel-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--lab-titanium-100);
+    background-color: var(--lab-porcelain);
+    color: var(--lab-ink-900);
+  }
+
+  .wiki-rel-card:hover {
+    border-color: var(--lab-indigo-border);
+    background-color: var(--lab-indigo-soft);
+  }
+
+  .wiki-rel-card span {
+    font-size: 0.78rem;
+    color: var(--lab-ink-500);
+    margin-top: 0.2rem;
+  }
+
+  .wiki-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

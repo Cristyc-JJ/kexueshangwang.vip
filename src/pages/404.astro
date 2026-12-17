@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`页面未找到（404）｜${SITE.titleSuffix}`}
+  description="您访问的页面不存在或已迁移，请返回首页或使用站内搜索查找科学上网指南与机场品牌档案。"
+  noindex={true}
+>
+  <div class="container" style="padding-block:4rem;text-align:center;">
+    <div class="lab-card-elevated" style="max-width:600px;margin-inline:auto;">
+      <span class="badge badge-amber">HTTP 404</span>
+      <h1 style="margin-top:0.75rem;">页面未找到</h1>
+      <p>您请求的 URL 不存在。您可以返回首页、浏览 12 家机场品牌档案或使用站内搜索。</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-top:1.25rem;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/search/" class="btn btn-porcelain">站内搜索</a>
+        <a href="/sitemap/" class="btn btn-porcelain">网站地图</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

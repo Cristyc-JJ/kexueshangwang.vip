@@ -1,0 +1,15 @@
+---
+import BrandLayout from '@/layouts/BrandLayout.astro';
+import { BRANDS } from '@/data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+---
+
+<BrandLayout brand={brand} />

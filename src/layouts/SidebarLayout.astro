@@ -1,0 +1,27 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import Breadcrumbs, { type Crumb } from '@/components/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs?: Crumb[];
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, breadcrumbs = [], ogType = 'website', jsonLd } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogType={ogType} jsonLd={jsonLd}>
+  <div class="container book-shell">
+    <div class="book-sidebar-col">
+      <Sidebar />
+    </div>
+    <div class="book-main-col">
+      {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

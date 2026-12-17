@@ -1,0 +1,200 @@
+/* 精装书籍按钮体系（印刷体与装订线风格） */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.3rem;
+  border-radius: var(--radius-book);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary,
+.btn-ink {
+  background-color: var(--book-cover);
+  color: #fffcf5;
+  border-color: var(--book-cover);
+}
+
+.btn-primary:hover,
+.btn-ink:hover {
+  background-color: var(--book-cover-deep);
+  color: #fffcf5;
+}
+
+.btn-crimson {
+  background-color: var(--book-crimson);
+  color: #fffcf5;
+  border-color: var(--book-crimson);
+}
+
+.btn-crimson:hover {
+  background-color: #71282c;
+  color: #fffcf5;
+}
+
+.btn-porcelain {
+  background-color: var(--book-page);
+  color: var(--book-ink);
+  border-color: var(--book-rule-strong);
+}
+
+.btn-porcelain:hover {
+  background-color: var(--book-paper-alt);
+  color: var(--book-cover);
+  border-color: var(--book-gold);
+}
+
+.btn-amber {
+  background-color: var(--book-crimson-soft);
+  color: var(--book-crimson);
+  border-color: #d6b2b4;
+}
+
+.btn-amber:hover {
+  background-color: var(--book-crimson);
+  color: #fffcf5;
+}
+
+/* 书籍印章与分类标识（克制印刷风，替代旧胶囊标签） */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--book-rule);
+  background-color: var(--book-paper);
+  color: var(--book-ink-muted);
+}
+
+.badge-indigo {
+  border-color: var(--book-cover);
+  background-color: transparent;
+  color: var(--book-cover);
+}
+
+.badge-amber {
+  border-color: var(--book-crimson);
+  background-color: var(--book-crimson-soft);
+  color: var(--book-crimson);
+}
+
+.badge-emerald {
+  border-color: #2a5b45;
+  background-color: var(--lab-emerald-soft);
+  color: #2a5b45;
+}
+
+.badge-neutral {
+  border-color: var(--book-rule);
+  background-color: var(--book-paper);
+  color: var(--book-ink-muted);
+}
+
+/* 书籍附录表格 */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--book-rule);
+  border-radius: var(--radius-book);
+  background: var(--book-page);
+}
+
+table.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+table.lab-table th,
+table.lab-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--book-rule);
+  color: var(--book-ink);
+  vertical-align: top;
+}
+
+table.lab-table th {
+  background-color: var(--book-paper-alt);
+  color: var(--book-cover);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  border-bottom: 2px solid var(--book-gold);
+  white-space: nowrap;
+}
+
+table.lab-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 书籍面目与面包屑 */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--book-ink-faint);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--book-rule);
+}
+
+.breadcrumbs a {
+  color: var(--book-ink-muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--book-crimson);
+}
+
+/* 全书独立百科组件：科学定义框 / 教材插页 / 书籍边注 */
+.book-definition-box {
+  background-color: var(--book-page);
+  border: 1px solid var(--book-rule);
+  border-left: 4px solid var(--book-cover);
+  padding: 1.15rem 1.35rem;
+  margin-block: 1.25rem;
+}
+
+.book-definition-label {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--book-cover);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.book-plate-box {
+  background-color: var(--book-paper);
+  border: 1px solid var(--book-gold);
+  padding: 1.15rem 1.35rem;
+  margin-block: 1.25rem;
+}
+
+.book-margin-note {
+  font-size: 0.86rem;
+  color: var(--book-ink-muted);
+  border-top: 1px solid var(--book-gold);
+  padding-top: 0.65rem;
+  margin-top: 0.85rem;
+}

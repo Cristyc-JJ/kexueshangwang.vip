@@ -1,0 +1,174 @@
+---
+import { BOOK_CHAPTERS } from '@/data/chapters';
+
+const currentPath = Astro.url.pathname;
+---
+
+<aside class="book-index-sidebar" aria-label="十二章知识目录">
+  <div class="sidebar-folio">
+    <div class="folio-head">
+      <span class="folio-label">知识目录</span>
+      <button type="button" id="bookBookmarkBtn" class="bookmark-toggle-btn" aria-pressed="false">
+        夹入书签 ☆
+      </button>
+    </div>
+
+    <nav class="chapter-accordion-list">
+      {BOOK_CHAPTERS.map((ch) => {
+        const isCurrent =
+          currentPath === ch.href || ch.subChapters.some((s) => currentPath === s.href);
+        return (
+          <details class:list={['chapter-node', { 'is-current': isCurrent }]} open={isCurrent}>
+            <summary class="chapter-summary">
+              <span class="chapter-num">{ch.num}</span>
+              <span class="chapter-name">{ch.title}</span>
+            </summary>
+            <ul class="subchapter-list">
+              {ch.subChapters.map((sub) => {
+                const active = currentPath === sub.href;
+                return (
+                  <li>
+                    <a href={sub.href} class:list={['subchapter-link', { active }]} aria-current={active ? 'page' : undefined}>
+                      {sub.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
+    </nav>
+  </div>
+</aside>
+
+<style>
+  .book-index-sidebar {
+    min-width: 0;
+  }
+
+  .sidebar-folio {
+    background-color: var(--book-page);
+    border: 1px solid var(--book-rule);
+    border-top: 3px solid var(--book-cover);
+    border-radius: var(--radius-book);
+    padding: 1.1rem 1rem;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-folio {
+      position: sticky;
+      top: calc(var(--header-offset) + 14px);
+      max-height: calc(100vh - var(--header-offset) - 28px);
+      overflow-y: auto;
+    }
+  }
+
+  .folio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--book-gold);
+  }
+
+  .folio-label {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--book-cover);
+  }
+
+  .bookmark-toggle-btn {
+    background-color: var(--book-paper);
+    border: 1px solid var(--book-rule-strong);
+    color: var(--book-crimson);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bookmark-toggle-btn[aria-pressed="true"] {
+    background-color: var(--book-crimson);
+    color: #fffcf5;
+    border-color: var(--book-crimson);
+  }
+
+  .chapter-accordion-list {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .chapter-node {
+    border-bottom: 1px solid var(--book-rule);
+    padding-block: 0.35rem;
+  }
+
+  .chapter-node:last-child {
+    border-bottom: none;
+  }
+
+  .chapter-summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    cursor: pointer;
+    padding: 0.25rem 0.15rem;
+    list-style: none;
+  }
+
+  .chapter-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chapter-num {
+    font-family: var(--font-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--book-crimson);
+    flex-shrink: 0;
+  }
+
+  .chapter-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--book-ink);
+  }
+
+  .chapter-node.is-current > .chapter-summary .chapter-name {
+    color: var(--book-cover);
+    font-weight: 700;
+  }
+
+  .subchapter-list {
+    list-style: none;
+    padding: 0.25rem 0 0.35rem 0.9rem;
+    margin: 0;
+    display: grid;
+    gap: 0.22rem;
+    border-left: 1px solid var(--book-gold);
+    margin-left: 0.35rem;
+  }
+
+  .subchapter-link {
+    display: block;
+    font-size: 0.83rem;
+    color: var(--book-ink-muted);
+    padding: 0.18rem 0.35rem;
+  }
+
+  .subchapter-link:hover {
+    color: var(--book-crimson);
+  }
+
+  .subchapter-link.active {
+    color: var(--book-crimson);
+    font-weight: 700;
+    background-color: var(--book-crimson-soft);
+  }
+</style>

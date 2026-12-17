@@ -1,0 +1,21 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`内容纠错与品牌资料更新｜${SITE.titleSuffix}`}
+  description="提交科学上网（kexueshangwang.vip）品牌套餐变更、待核验字段补充或技术词条纠错说明。"
+  breadcrumbs={[{ label: '内容纠错' }]}
+>
+  <article class="lab-card-elevated prose" style="max-width:100%;">
+    <h1>内容纠错与待核验资料反馈</h1>
+    <p>
+      机场服务的套餐价格、流量配额、优惠码与客户端支持情况会随运营周期动态变化。若您在查阅本站 12 家品牌档案或 80 个百科词条时，发现价格变更、链接失效或标记为“待核验”的字段已有官方一手公示，欢迎通过以下核验标准反馈：
+    </p>
+    <ul>
+      <li>请附带具体品牌页面 URL（如 <code>/brands/bianyuan-jiedian/</code>）与变更字段说明。</li>
+      <li>请提供官方公告截图或公开可查证的套餐说明口径，我们核实后将在最近一次 <a href="/updates/">更新记录</a> 中同步修订。</li>
+    </ul>
+  </article>
+</SidebarLayout>

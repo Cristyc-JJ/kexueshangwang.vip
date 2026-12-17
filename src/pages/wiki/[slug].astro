@@ -1,0 +1,15 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import { WIKI_ENTRIES } from '@/data/wiki';
+
+export function getStaticPaths() {
+  return WIKI_ENTRIES.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<WikiLayout entry={entry} />

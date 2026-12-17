@@ -1,0 +1,195 @@
+---
+import { getCollection } from 'astro:content';
+import { BRANDS, getAllPlansFlat } from '@/data/brands';
+import { WIKI_ENTRIES } from '@/data/wiki';
+import { FAQS } from '@/data/faqs';
+import { SITE } from '@/data/site';
+
+const articles = await getCollection('articles');
+const plansCount = getAllPlansFlat().length;
+---
+
+<footer class="book-footer" aria-label="内容目录与附录">
+  <div class="container footer-top-rule">
+    <div class="footer-colophon">
+      <div>
+        <span class="book-kicker">内容目录与附录 · Colophon</span>
+        <p class="colophon-text">
+          科学上网（kexueshangwang.vip）· 收录品牌 <strong>{BRANDS.length}</strong> 家 · 结构化套餐 <strong>{plansCount}</strong> 项 · 深度长文 <strong>{articles.length}</strong> 篇 · 百科词条 <strong>{WIKI_ENTRIES.length}</strong> 条 · 去重FAQ <strong>{FAQS.length}</strong> 问
+        </p>
+      </div>
+      <span class="colophon-date">最近核验：{SITE.verifiedDate}</span>
+    </div>
+
+    <div class="footer-four-cols">
+      <div class="footer-col">
+        <h2 class="footer-col-title">热门章节</h2>
+        <ul>
+          <li><a href="/">科学上网</a></li>
+          <li><a href="/2027/">2027科学上网</a></li>
+          <li><a href="/2026/">2026科学上网</a></li>
+          <li><a href="/airport/">机场推荐</a></li>
+          <li><a href="/ladder/">梯子推荐</a></li>
+          <li><a href="/ranking/">科学上网推荐榜</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-title">实用教程</h2>
+        <ul>
+          <li><a href="/clients/#desktop">Windows科学上网</a></li>
+          <li><a href="/clients/#desktop">macOS网络客户端</a></li>
+          <li><a href="/clients/#mobile">iPhone客户端教程</a></li>
+          <li><a href="/clients/#mobile">Android客户端教程</a></li>
+          <li><a href="/recommend/clash/">Clash使用指南</a></li>
+          <li><a href="/guide/#stage-3">订阅管理教程</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-title">机场选购</h2>
+        <ul>
+          <li><a href="/recommend/stable/">稳定机场</a></li>
+          <li><a href="/recommend/cheap/">便宜机场</a></li>
+          <li><a href="/recommend/value/">性价比机场</a></li>
+          <li><a href="/brands/bianyuan-jiedian/">边缘节点品牌档案</a></li>
+          <li><a href="/compare/">套餐价格大全</a></li>
+          <li><a href="/brands/">机场横向对比</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col-title">科学百科</h2>
+        <ul>
+          <li><a href="/wiki/#cat-线路与传输技术">网络线路</a></li>
+          <li><a href="/wiki/#cat-协议与加密传输">代理协议</a></li>
+          <li><a href="/wiki/#cat-客户端与分流机制">客户端百科</a></li>
+          <li><a href="/articles/troubleshooting-guide/">故障排查</a></li>
+          <li><a href="/faq/">科学上网FAQ</a></li>
+          <li><a href="/lab-tools/">实用工具</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-base-strip">
+    <div class="container footer-base-inner">
+      <span>© 2026–2027 {SITE.name}（kexueshangwang.vip）· 独立中文网络科学百科全书</span>
+      <nav class="footer-legal-links" aria-label="版权与规范附录">
+        <a href="/about/">关于我们</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/terms/">服务条款</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/corrections/">内容纠错</a>
+        <a href="/updates/">更新记录</a>
+        <a href="/sitemap/">Sitemap</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .book-footer {
+    background-color: var(--book-paper-alt);
+    color: var(--book-ink);
+    border-top: 3px solid var(--book-cover);
+    margin-top: 3.5rem;
+  }
+
+  .footer-top-rule {
+    padding-block: 2.25rem 2rem;
+  }
+
+  .footer-colophon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.65rem;
+    border-bottom: 1px solid var(--book-gold);
+  }
+
+  .colophon-text {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--book-ink-muted);
+  }
+
+  .colophon-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--book-ink-faint);
+  }
+
+  .footer-four-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-four-cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .footer-col-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--book-cover);
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--book-rule-strong);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .footer-col a {
+    color: var(--book-ink);
+    font-size: 0.9rem;
+  }
+
+  .footer-col a:hover {
+    color: var(--book-crimson);
+    text-decoration: underline;
+  }
+
+  .footer-base-strip {
+    background-color: var(--book-cover);
+    color: #f5f1e8;
+    padding-block: 1rem;
+  }
+
+  .footer-base-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.83rem;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+  }
+
+  .footer-legal-links a {
+    color: #e8e0cf;
+  }
+
+  .footer-legal-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+</style>

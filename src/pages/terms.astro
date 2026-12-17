@@ -1,0 +1,21 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`服务条款｜${SITE.titleSuffix}`}
+  description="科学上网（kexueshangwang.vip）服务条款与使用规范。"
+  breadcrumbs={[{ label: '服务条款' }]}
+>
+  <article class="lab-card-elevated prose" style="max-width:100%;">
+    <h1>服务条款</h1>
+    <p>最后更新日期：{SITE.verifiedDate}</p>
+    <p>访问与使用 <strong>kexueshangwang.vip</strong> 即表示您理解并同意以下条款：</p>
+    <ul>
+      <li>本站所提供的网络科学科普、技术词条、客户端配置教程与品牌资料仅供参考与研究使用。</li>
+      <li>用户在使用任何网络代理工具或第三方订阅服务时，必须自行遵守所在地法律法规及目标平台的服务条款。</li>
+      <li>本站不分发未经授权的软件破解版、他人账号或泄露的免费订阅凭据。</li>
+    </ul>
+  </article>
+</SidebarLayout>

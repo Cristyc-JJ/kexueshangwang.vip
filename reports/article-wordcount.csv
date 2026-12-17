@@ -1,0 +1,7 @@
+file,title,cjk_chars,effective_chars,meets_10k_standard,status
+client-selection-guide.md,科学上网客户端选购与使用：Windows、macOS、iOS 与 Android 实操规范,1068,1196,false,待扩写至万字标准
+complete-beginner-guide.md,科学上网完整入门指南：从网络代理原理到首次安全配置,10127,10950,true,已达标(≥10000)
+line-technology-guide.md,科学上网线路技术大全：IEPL、IPLC、BGP 与 CN2 GIA 深度解析,1483,1607,false,待扩写至万字标准
+security-privacy-guide.md,科学上网安全与隐私指南：HTTPS 加密边界、防仿冒与合规评估,1114,1155,false,待扩写至万字标准
+tools-encyclopedia.md,科学上网工具完整百科：协议栈、内核演进与订阅安全边界,1002,1106,false,待扩写至万字标准
+troubleshooting-guide.md,网络代理故障排查大全：超时、订阅失败、DNS 泄漏与终端代理修复,1266,1366,false,待扩写至万字标准

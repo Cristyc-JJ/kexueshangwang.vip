@@ -1,0 +1,101 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { WIKI_CATEGORIES, WIKI_ENTRIES } from '@/data/wiki';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`网络科学百科（${WIKI_ENTRIES.length}个独立词条）｜${SITE.titleSuffix}`}
+  description={`收录${WIKI_ENTRIES.length}个独立网络科学百科词条，涵盖科学上网基础概念、IEPL/IPLC专线、SS/VLESS/Trojan/Hysteria2协议、Clash/小火箭分流机制、延迟丢包诊断与安全合规。`}
+  breadcrumbs={[{ label: '网络百科' }]}
+>
+  <div class="wiki-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">共 {WIKI_ENTRIES.length} 个独立技术词条</span>
+      <h1>网络科学百科</h1>
+      <p>
+        每个词条均包含标准定义、技术原理、适用场景与常见误解四个固定维度，杜绝关键词替换式水文。
+      </p>
+      <div class="wiki-cat-pills">
+        {WIKI_CATEGORIES.map((cat) => (
+          <a href={`#cat-${cat}`} class="cat-pill">{cat}</a>
+        ))}
+      </div>
+    </header>
+
+    {WIKI_CATEGORIES.map((cat) => {
+      const items = WIKI_ENTRIES.filter((w) => w.category === cat);
+      return (
+        <section id={`cat-${cat}`} class="wiki-cat-section">
+          <h2>{cat}（{items.length} 条）</h2>
+          <div class="wiki-cards">
+            {items.map((entry) => (
+              <a href={`/wiki/${entry.slug}/`} class="lab-card wiki-card-link">
+                <h3>{entry.title}</h3>
+                <p>{entry.summary}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</SidebarLayout>
+
+<style>
+  .wiki-hub {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .wiki-cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .cat-pill {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--lab-porcelain-alt);
+    border: 1px solid var(--lab-titanium-100);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--lab-ink-800);
+  }
+
+  .wiki-cat-section h2 {
+    margin-bottom: 1rem;
+  }
+
+  .wiki-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .wiki-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .wiki-card-link {
+    color: var(--lab-ink-900);
+  }
+
+  .wiki-card-link:hover {
+    border-color: var(--lab-indigo-border);
+  }
+
+  .wiki-card-link h3 {
+    color: var(--lab-indigo);
+    font-size: 1.02rem;
+  }
+
+  .wiki-card-link p {
+    margin: 0;
+    font-size: 0.86rem;
+  }
+</style>

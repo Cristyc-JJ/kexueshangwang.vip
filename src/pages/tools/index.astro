@@ -1,0 +1,51 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<SidebarLayout
+  title={`科学上网工具｜代理软件、协议内核与实用工具中心｜${SITE.titleSuffix}`}
+  description="科学上网工具核心页：系统介绍Clash Verge Rev、Shadowrocket、v2rayN、Sing-box等客户端与协议工具，并提供10个本地隐私交互工具。"
+  breadcrumbs={[{ label: '科学上网工具' }]}
+>
+  <div class="tools-overview">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">核心关键词专题 · /tools/</span>
+      <h1>科学上网工具：软件选型与交互实用工作台</h1>
+      <p>
+        “科学上网工具”既指运行在终端上的代理客户端与协议内核（如 Mihomo、Sing-box、Shadowrocket），也包括帮助用户计算流量、对比套餐和排查故障的辅助工具。本站不分发任何未经授权的软件、破解包或免费凭据。
+      </p>
+      <div class="tools-top-actions">
+        <a href="/clients/" class="btn btn-primary">全平台客户端官方指南</a>
+        <a href="/lab-tools/" class="btn btn-ink">打开 10 个交互实用工具</a>
+      </div>
+    </header>
+
+    <section class="lab-card prose" style="max-width: 100%;">
+      <h2>一、开源通用客户端 vs 机场自研客户端</h2>
+      <p>
+        开源通用客户端（如 Clash Verge Rev、v2rayN、FlClash、NekoBox 及 iOS 付费正版 Shadowrocket）代码透明、支持同时聚合多家机场订阅与精细分流规则；机场自研闭源客户端则主打免配置一键登录。您在选购 <a href="/brands/">12家机场品牌</a> 前，应先确认其是否支持您习惯的客户端形态。
+      </p>
+      <h2>二、2026–2027 主流协议内核对比</h2>
+      <ul>
+        <li><strong>Mihomo (Clash.Meta) 内核</strong>：桌面端主力，YAML 规则生态最成熟，支持 VLESS、Trojan、SS、Hysteria 2 与 TUIC。</li>
+        <li><strong>Sing-box 内核</strong>：新一代模块化 JSON 内核，内存占用更低，在移动端与 OpenWrt 软路由表现突出。</li>
+        <li><strong>Xray-core 内核</strong>：VLESS 与 REALITY 协议的发源核心，常与 v2rayN 搭配用于自建或高阶调试。</li>
+      </ul>
+    </section>
+  </div>
+</SidebarLayout>
+
+<style>
+  .tools-overview {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .tools-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+</style>

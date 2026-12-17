@@ -1,0 +1,94 @@
+---
+import SidebarLayout from '@/layouts/SidebarLayout.astro';
+import { FAQ_CATEGORIES, FAQS } from '@/data/faqs';
+import { SITE } from '@/data/site';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<SidebarLayout
+  title={`科学上网常见问题 FAQ（${FAQS.length}条去重问答）｜${SITE.titleSuffix}`}
+  description={`覆盖入门基础、机场选购、套餐计费、客户端配置、线路协议、故障排查、AI流媒体与安全合规的${FAQS.length}条去重FAQ问答库。`}
+  breadcrumbs={[{ label: '常见问题 FAQ' }]}
+  jsonLd={faqLd}
+>
+  <div class="faq-hub">
+    <header class="lab-card-elevated">
+      <span class="badge badge-indigo">去重精选 · 共 {FAQS.length} 条独立问答</span>
+      <h1>科学上网常见问题（FAQ）</h1>
+      <p>
+        面向自然语言提问直接给出明确答案，严禁无意义重复凑数。点击下方分类可快速跳转。
+      </p>
+      <div class="faq-cat-bar">
+        {FAQ_CATEGORIES.map((cat) => (
+          <a href={`#faq-${cat}`} class="faq-cat-pill">{cat}</a>
+        ))}
+      </div>
+    </header>
+
+    {FAQ_CATEGORIES.map((cat) => {
+      const items = FAQS.filter((f) => f.category === cat);
+      return (
+        <section id={`faq-${cat}`} class="faq-cat-section">
+          <h2>{cat}（{items.length} 问）</h2>
+          <div class="faq-stack">
+            {items.map((item) => (
+              <details class="lab-card faq-card" open>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</SidebarLayout>
+
+<style>
+  .faq-hub {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .faq-cat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .faq-cat-pill {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--lab-porcelain-alt);
+    border: 1px solid var(--lab-titanium-100);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--lab-ink-800);
+  }
+
+  .faq-stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq-card summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--lab-ink-900);
+  }
+
+  .faq-card p {
+    margin: 0.65rem 0 0;
+    font-size: 0.94rem;
+  }
+</style>

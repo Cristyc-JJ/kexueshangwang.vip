@@ -9,6 +9,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => !page.includes('/404'),
+      lastmod: new Date('2026-12-17T00:00:00Z'),
     }),
   ],
   build: {

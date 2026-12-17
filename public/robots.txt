@@ -1,4 +1,14 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /pagefind/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /pagefind/
+
 User-agent: *
 Allow: /
+Disallow: /pagefind/
 
+Sitemap: https://kexueshangwang.vip/sitemap.xml
 Sitemap: https://kexueshangwang.vip/sitemap-index.xml
